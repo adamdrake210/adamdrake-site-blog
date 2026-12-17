@@ -1,4 +1,5 @@
 import {
+  CORE_SKILLS,
   CONTACT_EMAIL,
   CV_DOWNLOAD_URL,
   LINKEDIN_URL,
@@ -83,8 +84,7 @@ export const keyFacts: KeyFact[] = [
   },
   {
     label: 'Core skills',
-    value:
-      'React, TypeScript, Python, FastAPI, Pydantic, PostgreSQL, Node.js, React Query, Mantine, Cypress, Playwright, GitLab CI/CD, Terraform, AWS',
+    value: CORE_SKILLS.join(', '),
   },
   {
     label: 'Languages',

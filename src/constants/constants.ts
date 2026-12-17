@@ -3,7 +3,7 @@ export const CLOUDINARY_URL =
 
 export const SITE_NAME = 'Adam Drake';
 
-export const SITE_DOMAIN = 'https://adamdrake.dev';
+export const SITE_DOMAIN = 'https://www.adamdrake.dev';
 
 export const MEDIUM_SUBSCRIBE_URL =
   'https://adam-drake-frontend-developer.medium.com/subscribe';
@@ -26,6 +26,10 @@ export const SITE_DESCRIPTION =
   'Adam Drake is a Senior AI Product Engineer in Prague, designing and building AI-powered products end to end with React, TypeScript, Python and PostgreSQL. CV, projects and writing.';
 
 export const TWITTER_HANDLE = '@FrontEndDrake';
+
+export const TWITTER_URL = 'https://twitter.com/FrontEndDrake';
+
+export const MEDIUM_URL = 'https://adam-drake-frontend-developer.medium.com/';
 
 export const ABOUT_ME_TEXT =
   "I work with React, Redux, JavaScript, Next.js, Nodejs, Vite, AWS, Docker and Jest on a daily basis. I love building React based applications, front end architecture, Backend APIs and coding in general. It's important to love the process. I am currently diving deep on Computer Science fundamentals to give me a solid, general overview.";
@@ -63,3 +67,20 @@ export const OPEN_TO_ROLES = [
 
 export const formatRoleList = (roles: string[]) =>
   `${roles.slice(0, -1).join(', ')} and ${roles[roles.length - 1]}`;
+
+export const CORE_SKILLS = [
+  'React',
+  'TypeScript',
+  'Python',
+  'FastAPI',
+  'Pydantic',
+  'PostgreSQL',
+  'Node.js',
+  'React Query',
+  'Mantine',
+  'Cypress',
+  'Playwright',
+  'GitLab CI/CD',
+  'Terraform',
+  'AWS',
+];

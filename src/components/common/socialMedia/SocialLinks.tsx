@@ -6,7 +6,12 @@ import { TwitterLogo } from 'assets/icons/TwitterLogo';
 import { LinkedInLogo } from 'assets/icons/LinkedInLogo';
 import { SocialIcon } from './SocialIcon';
 import { MediumLogo } from 'assets/icons/MediumLogo';
-import { GITHUB_URL, LINKEDIN_URL } from 'constants/constants';
+import {
+  GITHUB_URL,
+  LINKEDIN_URL,
+  MEDIUM_URL,
+  TWITTER_URL,
+} from 'constants/constants';
 
 const socialIconsData = [
   {
@@ -22,12 +27,12 @@ const socialIconsData = [
   {
     label: 'For the birds...',
     icon: <TwitterLogo />,
-    href: 'https://twitter.com/FrontEndDrake',
+    href: TWITTER_URL,
   },
   {
     label: 'For the readers...',
     icon: <MediumLogo />,
-    href: 'https://adam-drake-frontend-developer.medium.com/',
+    href: MEDIUM_URL,
   },
 ];
 
