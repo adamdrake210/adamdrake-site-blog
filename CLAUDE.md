@@ -108,24 +108,40 @@ from the header.
 
 ## SEO and agent readability
 
-The site is meant to be easy for search engines and AI agents to read, so keep
-these in sync when adding or changing public pages:
+Search engines and AI agents read the site through `/llms.txt`,
+`/sitemap.xml`, `/robots.txt` and JSON-LD. All four are **generated** from the
+site's data, so every change lands in them when you edit the source of truth
+listed below. Finish any change to pages or to facts about Adam by updating the
+matching entry:
 
-- `src/constants/pageMeta.ts` (`PAGE_META`) holds each public page's title,
-  description and path. Pages render it with
-  `<PageMeta {...PAGE_META.x} />` (canonical URL, description, Open Graph, and
-  `ProfilePage` JSON-LD when `isProfilePage` is set). A new public page needs an
-  entry here; that also adds it to the sitemap.
-- `Person` and `WebSite` JSON-LD are rendered on every page from
-  `src/utils/structuredData.ts` (in `_app.tsx`).
-- `/sitemap.xml`, `/robots.txt` and `/llms.txt` are server-rendered routes in
-  `src/pages/*.ts`, built from `PAGE_META`, the hireMe/recruiters data and
-  Sanity posts. `/llms.txt` is the plain-text overview for AI agents; update
-  `src/utils/llmsTxt.ts` if new sections are needed.
-- `SITE_DOMAIN` is the canonical `https://www.adamdrake.dev` (the apex
-  redirects to www).
-- Private pages (e.g. `/projects` while `SHOW_PROJECTS_PAGE` is unset) stay out
-  of `PAGE_META`, the sitemap and `llms.txt`.
+- **Add, rename or redescribe a public page:** `PAGE_META` in
+  `src/constants/pageMeta.ts`, rendered by the page as
+  `<PageMeta {...PAGE_META.x} />`. This feeds the page's meta tags, canonical
+  URL, sitemap entry and `llms.txt` link. Set `isProfilePage` on pages about
+  Adam.
+- **Add a page that must stay hidden:** `PRIVATE_PAGES` in
+  `scripts/check-page-meta.mjs`, a `noindex` robots tag on the page, and no
+  `PAGE_META` entry (see `/projects`, gated by `SHOW_PROJECTS_PAGE`).
+- **Title, roles, skills, contact links, profiles:**
+  `src/constants/constants.ts`.
+- **Experience, toolkit, AI workflow, languages:**
+  `src/components/hireMe/data/`.
+- **Key facts (availability, right to work, location):** `keyFacts` in
+  `src/components/recruiters/data/recruitersData.ts`.
+- **Location, citizenship or employer:** also `personSchema` in
+  `src/utils/structuredData.ts`, which states them directly.
+- **A new kind of content for agents (e.g. projects once public):** a new
+  section in `src/utils/llmsTxt.ts`.
+- **Anything a recruiter compares:** also `cv/resume.html`, then
+  `./cv/build.sh` (see the CV note below).
+
+`pnpm run check:seo` runs as part of `pnpm run build`, and the build fails on a
+public page without `PAGE_META` or a private page without `noindex`. To verify
+the generated output, fetch `/llms.txt`, `/sitemap.xml` and a page's
+`application/ld+json` scripts from the dev server.
+
+`SITE_DOMAIN` is the canonical `https://www.adamdrake.dev`; the apex redirects
+to www.
 
 ## Code comments
 
