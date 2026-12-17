@@ -8,6 +8,7 @@ import {
   ABOUT_ROUTE,
   BLOG_ROUTE,
   BOOKS_ROUTE,
+  CONTACT_ROUTE,
   HIRE_ME_ROUTE,
 } from 'constants/routeConstants';
 import { useOpen } from 'hooks/useOpen';
@@ -31,6 +32,10 @@ export const navLinks = [
   {
     link: ABOUT_ROUTE,
     text: 'About',
+  },
+  {
+    link: CONTACT_ROUTE,
+    text: 'Contact',
   },
 ];
 
