@@ -5,7 +5,8 @@
   "packageManager": "pnpm@11.1.1",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/check-page-meta.mjs && next build",
+    "check:seo": "node scripts/check-page-meta.mjs",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --pretty --noEmit"
