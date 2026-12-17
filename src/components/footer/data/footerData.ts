@@ -9,6 +9,7 @@ import {
   BLOG_ROUTE,
   CONTACT_ROUTE,
   HIRE_ME_ROUTE,
+  RECRUITERS_ROUTE,
 } from 'constants/routeConstants';
 
 export type FooterLink = {
@@ -34,6 +35,7 @@ export const footerLinkGroups: FooterLinkGroup[] = [
   {
     title: 'Hiring',
     links: [
+      { label: 'Recruiter fast lane', href: RECRUITERS_ROUTE },
       { label: 'Work with me', href: HIRE_ME_ROUTE },
       { label: 'CV', href: CV_DOWNLOAD_URL, external: true },
     ],

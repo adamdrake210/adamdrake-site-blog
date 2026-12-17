@@ -4,7 +4,7 @@ import {
   GITHUB_URL,
   LINKEDIN_URL,
 } from 'constants/constants';
-import { HIRE_ME_ROUTE } from 'constants/routeConstants';
+import { RECRUITERS_ROUTE } from 'constants/routeConstants';
 
 export type ContactLink = {
   label: string;
@@ -20,13 +20,6 @@ export type ContactChannel = {
   handle?: string;
   links: ContactLink[];
 };
-
-export const OPEN_TO_ROLES = [
-  'Senior AI Product Engineer',
-  'Senior Full-Stack Engineer',
-  'Senior Frontend Engineer',
-  'Staff / Lead Engineer',
-];
 
 const EMAIL_LINK: ContactLink = {
   label: 'Send me an email',
@@ -46,9 +39,9 @@ const GITHUB_LINK: ContactLink = {
   external: true,
 };
 
-const WORK_WITH_ME_LINK: ContactLink = {
-  label: 'Work with me',
-  href: HIRE_ME_ROUTE,
+const RECRUITERS_LINK: ContactLink = {
+  label: 'Recruiter fast lane',
+  href: RECRUITERS_ROUTE,
 };
 
 const CV_LINK: ContactLink = {
@@ -90,7 +83,7 @@ export const contactChannels: ContactChannel[] = [
     name: 'Recruiters',
     icon: 'recruiters',
     description:
-      'Experience, skills, how I work with AI and my CV, all on one page.',
-    links: [WORK_WITH_ME_LINK, CV_LINK],
+      'Roles, location, right to work, skills and my CV, all on one page.',
+    links: [RECRUITERS_LINK, CV_LINK],
   },
 ];
