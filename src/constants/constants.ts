@@ -20,7 +20,12 @@ export const JOB_TITLE = 'AI Product Engineer';
 export const LOCATION = 'Prague, CZ';
 
 export const HOMEPAGE_INTRO =
-  'I design and build AI-powered products end to end, from desktop apps to full-stack web products. 10+ years of production React and TypeScript, from eBay’s static-pages platform to a fast-growing drug-discovery startup, with AI at the core of how I work.';
+  'I design and build AI-powered products end to end, from desktop apps to full-stack web products. 10+ years in production across React, TypeScript, Python and PostgreSQL, from eBay’s static-pages platform to a fast-growing drug-discovery startup, with AI at the core of how I work.';
+
+export const SITE_DESCRIPTION =
+  'Adam Drake is an AI Product Engineer in Prague, designing and building AI-powered products end to end with React, TypeScript, Python and PostgreSQL. CV, projects and writing.';
+
+export const TWITTER_HANDLE = '@FrontEndDrake';
 
 export const ABOUT_ME_TEXT =
   "I work with React, Redux, JavaScript, Next.js, Nodejs, Vite, AWS, Docker and Jest on a daily basis. I love building React based applications, front end architecture, Backend APIs and coding in general. It's important to love the process. I am currently diving deep on Computer Science fundamentals to give me a solid, general overview.";

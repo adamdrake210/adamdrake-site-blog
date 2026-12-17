@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { MantineProvider } from '@mantine/core';
+import { DefaultSeo } from 'next-seo';
 import { AnimatePresence } from 'framer-motion';
 import Router from 'next/router';
 import NProgress from 'nprogress';
@@ -14,6 +15,13 @@ import { theme } from 'styles/theme';
 import 'styles/index.css';
 import { NightModeProvider } from 'context/NightModeContext';
 import { logConsoleGreeting } from 'utils/consoleGreeting';
+import {
+  SELFIE_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_DOMAIN,
+  SITE_NAME,
+  TWITTER_HANDLE,
+} from 'constants/constants';
 
 const queryClient = new QueryClient();
 
@@ -33,6 +41,18 @@ function MyApp({ Component, pageProps }: AppProps) {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <DefaultSeo
+        description={SITE_DESCRIPTION}
+        openGraph={{
+          type: 'website',
+          url: SITE_DOMAIN,
+          siteName: SITE_NAME,
+          title: SITE_NAME,
+          description: SITE_DESCRIPTION,
+          images: [{ url: SELFIE_IMAGE, alt: SITE_NAME }],
+        }}
+        twitter={{ handle: TWITTER_HANDLE, cardType: 'summary' }}
+      />
       <MantineProvider defaultColorScheme="light" theme={theme}>
         <NightModeProvider>
           {/*<SleekLineCursor trails={15} />*/}
