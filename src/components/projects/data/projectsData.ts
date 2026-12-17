@@ -1,3 +1,5 @@
+import { medriterUrl } from 'utils/medriterUrl';
+
 export type ProjectLink = {
   label: string;
   href: string;
@@ -52,7 +54,7 @@ export const projectsData: Project[] = [
       'SQLite',
     ],
     links: [
-      { label: 'Website', href: 'https://medriter.com' },
+      { label: 'Website', href: medriterUrl('projects-page') },
       { label: 'GitHub', href: `${GITHUB_BASE}/medriter` },
     ],
   },
