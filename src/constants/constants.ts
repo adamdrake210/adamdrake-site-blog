@@ -39,7 +39,8 @@ export const SELFIE_IMAGE =
 // React Query Keys
 export const RQ_BLOG_POST = 'blogPost';
 
-export const LINKEDIN_URL = 'https://www.linkedin.com/in/adam-drake-ab065417/';
+export const LINKEDIN_URL =
+  'https://www.linkedin.com/in/adam-drake-frontend-developer/';
 
 export const GITHUB_URL = 'https://github.com/adamdrake210';
 
