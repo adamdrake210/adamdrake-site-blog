@@ -11,7 +11,7 @@ import {
   SUBSTACK_URL,
   TWITTER_URL,
 } from 'constants/constants';
-import { PAGE_META, PageMetaEntry } from 'constants/pageMeta';
+import { PAGE_META, PUBLIC_PAGES, PageMetaEntry } from 'constants/pageMeta';
 import { experienceData } from 'components/hireMe/data/experienceData';
 import {
   aiWorkflowData,
@@ -34,6 +34,12 @@ const singleLine = (text: string) => text.replace(/\s+/g, ' ').trim();
 const pageLink = ({ title, path, description }: PageMetaEntry) =>
   `- [${title}](${absoluteUrl(path)}): ${description}`;
 
+const HIRING_PAGES: PageMetaEntry[] = [
+  PAGE_META.recruiters,
+  PAGE_META.hireMe,
+  PAGE_META.contact,
+];
+
 const section = (heading: string, lines: string[]) =>
   [`## ${heading}`, '', ...lines].join('\n');
 
@@ -47,10 +53,8 @@ export const buildLlmsTxt = (posts: LlmsPost[]) => {
       `- Email: ${CONTACT_EMAIL}`,
     ]),
     section('Hiring', [
-      pageLink(PAGE_META.recruiters),
-      pageLink(PAGE_META.hireMe),
+      ...HIRING_PAGES.map(pageLink),
       `- [CV (PDF)](${absoluteUrl(CV_DOWNLOAD_URL)}): One-page A4 CV.`,
-      pageLink(PAGE_META.contact),
     ]),
     section(
       'Experience',
@@ -90,12 +94,14 @@ export const buildLlmsTxt = (posts: LlmsPost[]) => {
         return summary ? `${link}: ${singleLine(summary)}` : link;
       }),
     ),
-    section('Optional', [
-      pageLink({ ...PAGE_META.home, title: 'Homepage' }),
-      pageLink(PAGE_META.about),
-      pageLink(PAGE_META.blog),
-      pageLink(PAGE_META.books),
-    ]),
+    section(
+      'Optional',
+      PUBLIC_PAGES.filter(page => !HIRING_PAGES.includes(page)).map(page =>
+        pageLink(
+          page === PAGE_META.home ? { ...page, title: 'Homepage' } : page,
+        ),
+      ),
+    ),
   ];
 
   return `${sections.join('\n\n')}\n`;
