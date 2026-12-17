@@ -4,11 +4,7 @@ import {
   GITHUB_URL,
   LINKEDIN_URL,
 } from 'constants/constants';
-import {
-  ABOUT_ROUTE,
-  BLOG_ROUTE,
-  HIRE_ME_ROUTE,
-} from 'constants/routeConstants';
+import { HIRE_ME_ROUTE } from 'constants/routeConstants';
 
 export type ContactLink = {
   label: string;
@@ -22,11 +18,6 @@ export type ContactChannel = {
   icon: 'email' | 'linkedin' | 'github' | 'recruiters';
   description: string;
   handle?: string;
-  links: ContactLink[];
-};
-
-export type ContactLinkGroup = {
-  title: string;
   links: ContactLink[];
 };
 
@@ -101,27 +92,5 @@ export const contactChannels: ContactChannel[] = [
     description:
       'Experience, skills, how I work with AI and my CV, all on one page.',
     links: [WORK_WITH_ME_LINK, CV_LINK],
-  },
-];
-
-export const contactLinkGroups: ContactLinkGroup[] = [
-  {
-    title: 'Contact',
-    links: [
-      { ...EMAIL_LINK, label: 'Email' },
-      { ...LINKEDIN_LINK, label: 'LinkedIn' },
-      { ...GITHUB_LINK, label: 'GitHub' },
-    ],
-  },
-  {
-    title: 'Hiring',
-    links: [WORK_WITH_ME_LINK, { ...CV_LINK, label: 'CV' }],
-  },
-  {
-    title: 'Site',
-    links: [
-      { label: 'Blog', href: BLOG_ROUTE },
-      { label: 'About', href: ABOUT_ROUTE },
-    ],
   },
 ];

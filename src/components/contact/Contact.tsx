@@ -1,30 +1,12 @@
 import React from 'react';
-import NextLink from 'next/link';
-import { Anchor, Box, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Box, SimpleGrid, Text, Title } from '@mantine/core';
 
 import { AnimateFadeIn } from 'components/common/animations/AnimateFadeIn';
-import { CustomDivider } from 'components/common/CustomDivider';
 import { ContactCard } from './ContactCard';
-import {
-  ContactLink,
-  OPEN_TO_ROLES,
-  contactChannels,
-  contactLinkGroups,
-} from './data/contactData';
+import { OPEN_TO_ROLES, contactChannels } from './data/contactData';
 
 const formatRoles = (roles: string[]) =>
   `${roles.slice(0, -1).join(', ')} and ${roles[roles.length - 1]}`;
-
-const GroupLink = ({ label, href, external }: ContactLink) =>
-  external ? (
-    <Anchor href={href} target="_blank" rel="noopener noreferrer" c="inherit">
-      {label}
-    </Anchor>
-  ) : (
-    <Anchor component={NextLink} href={href} c="inherit">
-      {label}
-    </Anchor>
-  );
 
 export const Contact = () => {
   return (
@@ -40,21 +22,6 @@ export const Contact = () => {
         <SimpleGrid cols={{ base: 1, md: 2 }} spacing={24}>
           {contactChannels.map(channel => (
             <ContactCard key={channel.id} channel={channel} />
-          ))}
-        </SimpleGrid>
-        <CustomDivider />
-        <SimpleGrid cols={{ base: 1, sm: 3 }} spacing={32} mt={32}>
-          {contactLinkGroups.map(group => (
-            <Box key={group.title}>
-              <Title order={2} fz={{ base: 22, md: 26 }} mb={12}>
-                {group.title}
-              </Title>
-              <Stack gap={6}>
-                {group.links.map(link => (
-                  <GroupLink key={`${group.title}-${link.label}`} {...link} />
-                ))}
-              </Stack>
-            </Box>
           ))}
         </SimpleGrid>
       </Box>
