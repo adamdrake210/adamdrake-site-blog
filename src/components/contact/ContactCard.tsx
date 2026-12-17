@@ -50,6 +50,7 @@ export const ContactCard = ({ channel }: Props) => {
             label={label}
             href={href}
             external={external}
+            placement="card"
           />
         ))}
       </Flex>

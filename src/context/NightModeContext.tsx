@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
+import { track } from 'utils/analytics';
 import { useKonamiCode } from 'hooks/useKonamiCode';
 import { ShootingStar } from 'components/common/ShootingStar';
 
@@ -31,6 +32,7 @@ export const NightModeProvider = ({
 
   useKonamiCode(() => {
     const next = !night;
+    track('night_mode_toggled', { night_mode: next });
     setNight(next);
     window.sessionStorage.setItem(STORAGE_KEY, next ? 'on' : 'off');
     if (next) {

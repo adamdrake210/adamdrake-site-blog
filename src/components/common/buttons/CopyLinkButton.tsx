@@ -1,6 +1,7 @@
 import { Button } from '@mantine/core';
 import { useClipboard } from '@mantine/hooks';
 import React from 'react';
+import { track } from 'utils/analytics';
 
 type Props = {
   url: string;
@@ -14,7 +15,10 @@ export const CopyLinkButton = ({ url }: Props) => {
       variant="outline"
       size="xs"
       style={{ position: 'absolute', zIndex: 20, bottom: 16, left: 16 }}
-      onClick={() => clipboard.copy(url)}
+      onClick={() => {
+        clipboard.copy(url);
+        track('blog_link_copied', { url });
+      }}
     >
       {clipboard.copied ? 'Copied Link!' : 'Copy Blog Link'}
     </Button>

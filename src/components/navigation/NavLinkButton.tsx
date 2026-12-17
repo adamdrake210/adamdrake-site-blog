@@ -2,6 +2,8 @@ import React from 'react';
 import NextLink from 'next/link';
 import { Text } from '@mantine/core';
 
+import { track } from 'utils/analytics';
+
 type Props = {
   btnText: string;
   href: string;
@@ -9,7 +11,16 @@ type Props = {
 
 export const NavLinkButton = ({ btnText, href }: Props) => {
   return (
-    <NextLink href={href}>
+    <NextLink
+      href={href}
+      onClick={() =>
+        track('nav_link_clicked', {
+          label: btnText,
+          href,
+          placement: 'header',
+        })
+      }
+    >
       <Text
         fz={24}
         px={16}

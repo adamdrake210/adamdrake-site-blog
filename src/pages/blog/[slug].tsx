@@ -5,7 +5,7 @@ import { Post as PostType } from 'types/types';
 import { BlogPost } from 'components/blog/BlogPost';
 
 function Post({ post }: { post: PostType }) {
-  return <>{post && <BlogPost post={post} />}</>;
+  return <>{post && <BlogPost key={post.slug} post={post} />}</>;
 }
 
 export async function getStaticPaths() {

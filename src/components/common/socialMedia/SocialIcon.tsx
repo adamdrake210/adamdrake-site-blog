@@ -1,6 +1,7 @@
 import React from 'react';
 import { Tooltip } from '@mantine/core';
 import { motion } from 'framer-motion';
+import { trackLinkClick } from 'utils/analytics';
 
 type Props = {
   label: string;
@@ -17,6 +18,9 @@ export const SocialIcon = ({ label, icon, href, index }: Props) => {
         target="_blank"
         rel="noreferrer"
         aria-label={label}
+        onClick={() =>
+          trackLinkClick({ label, href, placement: 'social_icons' })
+        }
         className="social-icon"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}

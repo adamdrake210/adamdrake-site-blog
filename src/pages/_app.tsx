@@ -9,6 +9,7 @@ import NProgress from 'nprogress';
 import { useEffect } from 'react';
 import type { AppProps } from 'next/app';
 import { SleekLineCursor } from 'components/common/SleekLineCursor';
+import { ErrorBoundary } from 'components/common/ErrorBoundary';
 import '@mantine/core/styles.css';
 import '@mantine/code-highlight/styles.css';
 import { theme } from 'styles/theme';
@@ -60,9 +61,11 @@ function MyApp({ Component, pageProps }: AppProps) {
       <MantineProvider defaultColorScheme="light" theme={theme}>
         <NightModeProvider>
           {/*<SleekLineCursor trails={15} />*/}
-          <AnimatePresence mode="wait">
-            <Component {...pageProps} />
-          </AnimatePresence>
+          <ErrorBoundary>
+            <AnimatePresence mode="wait">
+              <Component {...pageProps} />
+            </AnimatePresence>
+          </ErrorBoundary>
         </NightModeProvider>
       </MantineProvider>
       <ReactQueryDevtools initialIsOpen={false} />

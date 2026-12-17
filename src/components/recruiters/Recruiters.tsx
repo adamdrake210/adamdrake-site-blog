@@ -26,17 +26,33 @@ import {
   proofLinks,
   roleFits,
 } from './data/recruitersData';
+import { trackLinkClick } from 'utils/analytics';
 
-const InlineLink = ({ label, href, external }: RecruiterLink) =>
-  external ? (
-    <Anchor href={href} target="_blank" rel="noopener noreferrer" c="myColor.8">
+const InlineLink = ({ label, href, external }: RecruiterLink) => {
+  const handleClick = () =>
+    trackLinkClick({ label, href, placement: 'inline' });
+
+  return external ? (
+    <Anchor
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      c="myColor.8"
+      onClick={handleClick}
+    >
       {label}
     </Anchor>
   ) : (
-    <Anchor component={NextLink} href={href} c="myColor.8">
+    <Anchor
+      component={NextLink}
+      href={href}
+      c="myColor.8"
+      onClick={handleClick}
+    >
       {label}
     </Anchor>
   );
+};
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <Title order={2} fz={{ base: 28, md: 36 }} mt={56} mb={20}>
@@ -59,16 +75,19 @@ export const Recruiters = () => {
             {...EMAIL_LINK}
             icon={<IconMail size={20} />}
             size="lg"
+            placement="hero"
           />
           <RollingButton
             {...LINKEDIN_LINK}
             icon={<IconBrandLinkedin size={20} />}
             size="lg"
+            placement="hero"
           />
           <RollingButton
             {...CV_LINK}
             icon={<IconFileCv size={20} />}
             size="lg"
+            placement="hero"
           />
         </Flex>
 
@@ -100,8 +119,8 @@ export const Recruiters = () => {
                 {description}
               </Text>
               <Flex gap={12} wrap="wrap">
-                <RollingButton {...WORK_WITH_ME_LINK} />
-                <RollingButton {...CV_LINK} label="CV" />
+                <RollingButton {...WORK_WITH_ME_LINK} placement="card" />
+                <RollingButton {...CV_LINK} label="CV" placement="card" />
               </Flex>
             </Card>
           ))}

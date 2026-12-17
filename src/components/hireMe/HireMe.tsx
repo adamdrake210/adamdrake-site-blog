@@ -4,6 +4,7 @@ import { Badge, Box, Button, Divider, Flex, Text, Title } from '@mantine/core';
 import { IconMail } from '@tabler/icons-react';
 
 import { AnimateFadeIn } from 'components/common/animations/AnimateFadeIn';
+import { trackLinkClick } from 'utils/analytics';
 import { CONTACT_EMAIL, CV_DOWNLOAD_URL } from 'constants/constants';
 
 import { HireMeHero } from './HireMeHero';
@@ -27,7 +28,12 @@ export const HireMe: React.FC = () => {
           </Title>
           <Flex gap={12}>
             {languagesData.map(({ language, level }) => (
-              <Badge key={language} variant="outline" color="myColor.8" size="lg">
+              <Badge
+                key={language}
+                variant="outline"
+                color="myColor.8"
+                size="lg"
+              >
                 {language} — {level}
               </Badge>
             ))}
@@ -45,6 +51,13 @@ export const HireMe: React.FC = () => {
               component="a"
               href={CV_DOWNLOAD_URL}
               download
+              onClick={() =>
+                trackLinkClick({
+                  label: 'Download CV',
+                  href: CV_DOWNLOAD_URL,
+                  placement: 'closing_cta',
+                })
+              }
               size="md"
               color="myColor.8"
             >
@@ -53,6 +66,13 @@ export const HireMe: React.FC = () => {
             <Button
               component="a"
               href={`mailto:${CONTACT_EMAIL}`}
+              onClick={() =>
+                trackLinkClick({
+                  label: CONTACT_EMAIL,
+                  href: `mailto:${CONTACT_EMAIL}`,
+                  placement: 'closing_cta',
+                })
+              }
               size="md"
               variant="outline"
               color="myColor.8"
