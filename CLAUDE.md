@@ -40,8 +40,7 @@ area for authoring content.
 Always use `pnpm`
 
 - `pnpm run dev` — start dev server (Turbopack), default port 3000
-- `pnpm run build` — production build, then generates sitemap via
-  `next-sitemap` (postbuild hook)
+- `pnpm run build` — production build
 - `pnpm start` — run production build
 - `pnpm run lint` — ESLint
 - `pnpm run typecheck` — `tsc --noEmit`
@@ -106,6 +105,27 @@ To add a page to the main nav, add an entry to the `navLinks` array in
 `src/constants/routeConstants.ts`. Not every page needs a nav entry — e.g. the
 hire-me/CV page is meant to be shared directly via its URL rather than linked
 from the header.
+
+## SEO and agent readability
+
+The site is meant to be easy for search engines and AI agents to read, so keep
+these in sync when adding or changing public pages:
+
+- `src/constants/pageMeta.ts` (`PAGE_META`) holds each public page's title,
+  description and path. Pages render it with
+  `<PageMeta {...PAGE_META.x} />` (canonical URL, description, Open Graph, and
+  `ProfilePage` JSON-LD when `isProfilePage` is set). A new public page needs an
+  entry here; that also adds it to the sitemap.
+- `Person` and `WebSite` JSON-LD are rendered on every page from
+  `src/utils/structuredData.ts` (in `_app.tsx`).
+- `/sitemap.xml`, `/robots.txt` and `/llms.txt` are server-rendered routes in
+  `src/pages/*.ts`, built from `PAGE_META`, the hireMe/recruiters data and
+  Sanity posts. `/llms.txt` is the plain-text overview for AI agents; update
+  `src/utils/llmsTxt.ts` if new sections are needed.
+- `SITE_DOMAIN` is the canonical `https://www.adamdrake.dev` (the apex
+  redirects to www).
+- Private pages (e.g. `/projects` while `SHOW_PROJECTS_PAGE` is unset) stay out
+  of `PAGE_META`, the sitemap and `llms.txt`.
 
 ## Code comments
 
