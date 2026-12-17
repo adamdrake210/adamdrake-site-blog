@@ -46,6 +46,14 @@ Always use `pnpm`
 - `pnpm run lint` — ESLint
 - `pnpm run typecheck` — `tsc --noEmit`
 
+## Git
+
+The repo is on GitHub (`adamdrake210/adamdrake-site-blog`); use `gh` for PRs,
+not `glab`. In this repo you may push feature branches without asking first,
+which overrides the global "don't push automatically" rule. Still work on a
+feature branch, never push directly to `main`, and never force-push without
+asking.
+
 ## Project structure
 
 ```
