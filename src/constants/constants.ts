@@ -15,18 +15,18 @@ export const SUBSTACK_SUBSCRIBE_URL =
 
 export const SUBSTACK_URL = 'https://adamdrake.substack.com';
 
-export const JOB_TITLE = 'Staff Frontend Engineer';
+export const JOB_TITLE = 'AI Product Engineer';
 
 export const LOCATION = 'Prague, CZ';
 
 export const HOMEPAGE_INTRO =
-  'I build production React and TypeScript at scale — from eBay’s static-pages platform to a fast-growing drug-discovery startup. Full-stack with a frontend focus, owning features from requirements through deployment. I also write about engineering and working with AI.';
+  'I design and build AI-powered products end to end, from desktop apps to full-stack web products. 10+ years of production React and TypeScript, from eBay’s static-pages platform to a fast-growing drug-discovery startup, with AI at the core of how I work.';
 
 export const ABOUT_ME_TEXT =
   "I work with React, Redux, JavaScript, Next.js, Nodejs, Vite, AWS, Docker and Jest on a daily basis. I love building React based applications, front end architecture, Backend APIs and coding in general. It's important to love the process. I am currently diving deep on Computer Science fundamentals to give me a solid, general overview.";
 
 export const ABOUT_ME_TEXT_SHORT =
-  'Adam Drake is a Staff Frontend Engineer who is very passionate about the quality of the web. He lives with his wife and three children in Prague in the Czech Republic.';
+  'Adam Drake is an AI Product Engineer who loves designing and building products end to end. He lives with his wife and three children in Prague in the Czech Republic.';
 
 export const SELFIE_IMAGE =
   'https://res.cloudinary.com/dmiizmobu/image/upload/v1763233923/adam_drake_prof_1_aqbdbc.png';
