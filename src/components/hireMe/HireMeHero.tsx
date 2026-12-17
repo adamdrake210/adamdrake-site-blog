@@ -9,6 +9,7 @@ import {
   useMantineTheme,
 } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
+import posthog from 'posthog-js';
 import {
   IconDownload,
   IconMail,
@@ -75,6 +76,9 @@ export const HireMeHero: React.FC = () => {
           component="a"
           href={CV_DOWNLOAD_URL}
           download
+          onClick={() =>
+            posthog.capture('cv_downloaded', { location: 'hire_me_hero' })
+          }
           size="md"
           color="myColor.8"
           leftSection={<IconDownload size={18} />}
@@ -84,6 +88,9 @@ export const HireMeHero: React.FC = () => {
         <Button
           component="a"
           href={`mailto:${CONTACT_EMAIL}`}
+          onClick={() =>
+            posthog.capture('contact_email_clicked', { location: 'hire_me_hero' })
+          }
           size="md"
           variant="outline"
           color="myColor.8"

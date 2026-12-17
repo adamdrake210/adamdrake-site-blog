@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
+import posthog from 'posthog-js';
+
 import { useKonamiCode } from 'hooks/useKonamiCode';
 import { ShootingStar } from 'components/common/ShootingStar';
 
@@ -31,6 +33,7 @@ export const NightModeProvider = ({
 
   useKonamiCode(() => {
     const next = !night;
+    posthog.capture('night_mode_toggled', { night_mode: next });
     setNight(next);
     window.sessionStorage.setItem(STORAGE_KEY, next ? 'on' : 'off');
     if (next) {

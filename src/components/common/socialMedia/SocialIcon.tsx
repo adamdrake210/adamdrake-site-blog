@@ -1,6 +1,7 @@
 import React from 'react';
 import { Tooltip } from '@mantine/core';
 import { motion } from 'framer-motion';
+import posthog from 'posthog-js';
 
 type Props = {
   label: string;
@@ -17,6 +18,7 @@ export const SocialIcon = ({ label, icon, href, index }: Props) => {
         target="_blank"
         rel="noreferrer"
         aria-label={label}
+        onClick={() => posthog.capture('outbound_link_clicked', { label, href })}
         className="social-icon"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}

@@ -1,6 +1,7 @@
 import React from 'react';
 import NextLink from 'next/link';
 import { IconArrowRight } from '@tabler/icons-react';
+import posthog from 'posthog-js';
 
 type Props = {
   label: string;
@@ -59,7 +60,10 @@ export const RollingButton = ({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={onClick}
+        onClick={() => {
+          posthog.capture('outbound_link_clicked', { label, href });
+          onClick?.();
+        }}
       >
         {content}
       </a>

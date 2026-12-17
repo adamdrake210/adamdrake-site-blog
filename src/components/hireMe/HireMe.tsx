@@ -2,6 +2,7 @@ import React from 'react';
 
 import { Badge, Box, Button, Divider, Flex, Text, Title } from '@mantine/core';
 import { IconMail } from '@tabler/icons-react';
+import posthog from 'posthog-js';
 
 import { AnimateFadeIn } from 'components/common/animations/AnimateFadeIn';
 import { CONTACT_EMAIL, CV_DOWNLOAD_URL } from 'constants/constants';
@@ -45,6 +46,9 @@ export const HireMe: React.FC = () => {
               component="a"
               href={CV_DOWNLOAD_URL}
               download
+              onClick={() =>
+                posthog.capture('cv_downloaded', { location: 'hire_me_footer' })
+              }
               size="md"
               color="myColor.8"
             >
@@ -53,6 +57,11 @@ export const HireMe: React.FC = () => {
             <Button
               component="a"
               href={`mailto:${CONTACT_EMAIL}`}
+              onClick={() =>
+                posthog.capture('contact_email_clicked', {
+                  location: 'hire_me_footer',
+                })
+              }
               size="md"
               variant="outline"
               color="myColor.8"
