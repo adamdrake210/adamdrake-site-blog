@@ -1,0 +1,89 @@
+import {
+  CONTACT_EMAIL,
+  CV_DOWNLOAD_URL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+} from 'constants/constants';
+import { RECRUITERS_ROUTE } from 'constants/routeConstants';
+
+export type ContactLink = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
+export type ContactChannel = {
+  id: string;
+  name: string;
+  icon: 'email' | 'linkedin' | 'github' | 'recruiters';
+  description: string;
+  handle?: string;
+  links: ContactLink[];
+};
+
+const EMAIL_LINK: ContactLink = {
+  label: 'Send me an email',
+  href: `mailto:${CONTACT_EMAIL}`,
+  external: true,
+};
+
+const LINKEDIN_LINK: ContactLink = {
+  label: 'Message me on LinkedIn',
+  href: LINKEDIN_URL,
+  external: true,
+};
+
+const GITHUB_LINK: ContactLink = {
+  label: 'View my GitHub',
+  href: GITHUB_URL,
+  external: true,
+};
+
+const RECRUITERS_LINK: ContactLink = {
+  label: 'Recruiter fast lane',
+  href: RECRUITERS_ROUTE,
+};
+
+const CV_LINK: ContactLink = {
+  label: 'Download my CV',
+  href: CV_DOWNLOAD_URL,
+  external: true,
+};
+
+export const contactChannels: ContactChannel[] = [
+  {
+    id: 'email',
+    name: 'Email',
+    icon: 'email',
+    description:
+      'The most direct way to reach me. Tell me the role, the team and how you work, and I will get back to you.',
+    handle: CONTACT_EMAIL,
+    links: [EMAIL_LINK],
+  },
+  {
+    id: 'linkedin',
+    name: 'LinkedIn',
+    icon: 'linkedin',
+    description:
+      'Good for roles, referrals and introductions. A short note with the role and the team helps.',
+    handle: 'linkedin.com/in/adam-drake-frontend-developer',
+    links: [LINKEDIN_LINK],
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    icon: 'github',
+    description:
+      'My code and side projects. Open an issue or a discussion on any public repository.',
+    handle: 'github.com/adamdrake210',
+    links: [GITHUB_LINK],
+  },
+  {
+    id: 'recruiters',
+    name: 'Recruiters',
+    icon: 'recruiters',
+    description:
+      'Roles, location, right to work, skills and my CV, all on one page.',
+    links: [RECRUITERS_LINK, CV_LINK],
+  },
+];

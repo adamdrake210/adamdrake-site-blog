@@ -53,3 +53,13 @@ export const BLOG_CONTENT_WIDTH = 760 - 16 * 4;
 export const BLOG_HEADER_IMAGE_WIDTH = 760 - 16 * 2;
 
 export const MEDRITER_URL = 'https://medriter.com/';
+
+export const OPEN_TO_ROLES = [
+  'Senior AI Product Engineer',
+  'Senior Full-Stack Engineer',
+  'Senior Frontend Engineer',
+  'Staff / Lead Engineer',
+];
+
+export const formatRoleList = (roles: string[]) =>
+  `${roles.slice(0, -1).join(', ')} and ${roles[roles.length - 1]}`;

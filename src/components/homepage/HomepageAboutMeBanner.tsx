@@ -1,6 +1,12 @@
 import React from 'react';
-import { Box, Flex, Text, Title } from '@mantine/core';
-import { IconFileCv, IconMapPin, IconUser } from '@tabler/icons-react';
+import NextLink from 'next/link';
+import { Anchor, Box, Flex, Text, Title } from '@mantine/core';
+import {
+  IconArrowRight,
+  IconFileCv,
+  IconMapPin,
+  IconUser,
+} from '@tabler/icons-react';
 
 import { RollingButton } from 'components/common/buttons/RollingButton';
 import {
@@ -9,7 +15,7 @@ import {
   JOB_TITLE,
   LOCATION,
 } from 'constants/constants';
-import { HIRE_ME_ROUTE } from 'constants/routeConstants';
+import { HIRE_ME_ROUTE, RECRUITERS_ROUTE } from 'constants/routeConstants';
 
 export const HomepageAboutMeBanner = () => {
   return (
@@ -44,6 +50,18 @@ export const HomepageAboutMeBanner = () => {
           size="lg"
         />
       </Flex>
+      <Anchor
+        component={NextLink}
+        href={RECRUITERS_ROUTE}
+        c="myColor.8"
+        fz={{ base: 16, md: 18 }}
+        mt={20}
+        display="inline-flex"
+        style={{ alignItems: 'center', gap: 6 }}
+      >
+        Recruiter? Everything you need in under a minute
+        <IconArrowRight size={18} />
+      </Anchor>
     </Box>
   );
 };
