@@ -1,16 +1,13 @@
-import Head from 'next/head';
-
 import PageContainer from 'layouts/PageContainer';
 import HomepageContainer from 'components/homepage/HomepageContainer';
-import { SITE_NAME } from 'constants/constants';
 import { client } from 'client';
+import { PageMeta } from 'components/common/seo/PageMeta';
+import { PAGE_META } from 'constants/pageMeta';
 
 export default function PageIndex() {
   return (
     <>
-      <Head>
-        <title>{SITE_NAME} | Home</title>
-      </Head>
+      <PageMeta {...PAGE_META.home} />
 
       <PageContainer maxWidth="1000px">
         <HomepageContainer />

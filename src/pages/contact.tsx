@@ -1,16 +1,14 @@
 import React from 'react';
-import Head from 'next/head';
 
-import { SITE_NAME } from 'constants/constants';
 import PageContainer from 'layouts/PageContainer';
 import { Contact } from 'components/contact/Contact';
+import { PageMeta } from 'components/common/seo/PageMeta';
+import { PAGE_META } from 'constants/pageMeta';
 
 function ContactIndex() {
   return (
     <>
-      <Head>
-        <title>{SITE_NAME} | Contact</title>
-      </Head>
+      <PageMeta {...PAGE_META.contact} />
       <PageContainer maxWidth="1000px">
         <Contact />
       </PageContainer>
