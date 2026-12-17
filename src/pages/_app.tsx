@@ -22,6 +22,8 @@ import {
   SITE_NAME,
   TWITTER_HANDLE,
 } from 'constants/constants';
+import { JsonLd } from 'components/common/seo/JsonLd';
+import { personSchema, websiteSchema } from 'utils/structuredData';
 
 const queryClient = new QueryClient();
 
@@ -53,6 +55,8 @@ function MyApp({ Component, pageProps }: AppProps) {
         }}
         twitter={{ handle: TWITTER_HANDLE, cardType: 'summary' }}
       />
+      <JsonLd id="person" data={personSchema} />
+      <JsonLd id="website" data={websiteSchema} />
       <MantineProvider defaultColorScheme="light" theme={theme}>
         <NightModeProvider>
           {/*<SleekLineCursor trails={15} />*/}

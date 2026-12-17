@@ -1,11 +1,11 @@
 import React from 'react';
-import Head from 'next/head';
 
 import PageContainer from 'layouts/PageContainer';
-import { SITE_NAME } from 'constants/constants';
 import { BooksContainer } from 'components/books/BooksContainer';
 import { client } from 'client';
 import { AnimateSpringFromRight } from 'components/common/animations/AnimateSpringFromRight';
+import { PageMeta } from 'components/common/seo/PageMeta';
+import { PAGE_META } from 'constants/pageMeta';
 
 type Props = {
   currentBooksData: any;
@@ -24,9 +24,7 @@ export default function Books({ currentBooksData, readBooksData }: Props) {
   const readBooksArray = Object.values(readBooksData);
   return (
     <>
-      <Head>
-        <title>{SITE_NAME} | Books</title>
-      </Head>
+      <PageMeta {...PAGE_META.books} />
 
       <PageContainer maxWidth="1000px">
         <AnimateSpringFromRight>

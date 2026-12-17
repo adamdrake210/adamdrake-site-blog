@@ -1,16 +1,14 @@
 import React from 'react';
-import Head from 'next/head';
 
-import { SITE_NAME } from 'constants/constants';
 import PageContainer from 'layouts/PageContainer';
 import { HireMe } from 'components/hireMe/HireMe';
+import { PageMeta } from 'components/common/seo/PageMeta';
+import { PAGE_META } from 'constants/pageMeta';
 
 function HireMeIndex() {
   return (
     <>
-      <Head>
-        <title>{SITE_NAME} | Work With Me</title>
-      </Head>
+      <PageMeta {...PAGE_META.hireMe} />
       <PageContainer maxWidth="1000px">
         <HireMe />
       </PageContainer>

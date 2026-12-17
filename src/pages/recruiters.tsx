@@ -1,16 +1,14 @@
 import React from 'react';
-import Head from 'next/head';
 
-import { SITE_NAME } from 'constants/constants';
 import PageContainer from 'layouts/PageContainer';
 import { Recruiters } from 'components/recruiters/Recruiters';
+import { PageMeta } from 'components/common/seo/PageMeta';
+import { PAGE_META } from 'constants/pageMeta';
 
 function RecruitersIndex() {
   return (
     <>
-      <Head>
-        <title>{SITE_NAME} | Recruiter fast lane</title>
-      </Head>
+      <PageMeta {...PAGE_META.recruiters} />
       <PageContainer maxWidth="1000px">
         <Recruiters />
       </PageContainer>

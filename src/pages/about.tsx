@@ -1,16 +1,14 @@
 import React from 'react';
-import Head from 'next/head';
 
-import { SITE_NAME } from 'constants/constants';
 import PageContainer from 'layouts/PageContainer';
 import { About } from 'components/about/About';
+import { PageMeta } from 'components/common/seo/PageMeta';
+import { PAGE_META } from 'constants/pageMeta';
 
 function AboutIndex() {
   return (
     <>
-      <Head>
-        <title>{SITE_NAME} | About</title>
-      </Head>
+      <PageMeta {...PAGE_META.about} />
       <PageContainer maxWidth="1000px">
         <About />
       </PageContainer>
