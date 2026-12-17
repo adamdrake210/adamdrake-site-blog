@@ -19,7 +19,9 @@ import {
   CONTACT_EMAIL,
   CV_DOWNLOAD_URL,
   GITHUB_URL,
+  JOB_TITLE,
   LINKEDIN_URL,
+  LOCATION,
 } from 'constants/constants';
 import { GithubLogo } from 'assets/icons/GithubLogo';
 import { LinkedInLogo } from 'assets/icons/LinkedInLogo';
@@ -45,12 +47,12 @@ export const HireMeHero: React.FC = () => {
         mb={16}
         style={{ fontFamily: theme.headings.fontFamily, letterSpacing: 0.5 }}
       >
-        Staff Frontend Engineer &middot; Full-stack, frontend-focused
+        {JOB_TITLE} &middot; Full-stack, frontend-focused
       </Text>
 
       <Flex align="center" gap={6} mb={24} c={theme.colors.gray[6]}>
         <IconMapPin size={18} />
-        <Text size="sm">Prague, CZ</Text>
+        <Text size="sm">{LOCATION}</Text>
       </Flex>
 
       <Text size="xl" maw={720} mb={32}>

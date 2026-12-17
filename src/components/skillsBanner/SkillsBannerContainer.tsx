@@ -13,7 +13,7 @@ export const SkillsBannerContainer = () => {
       <SkillsBanner />
       <Box mt={32}>
         <RollingButton
-          label="Find out more"
+          label="See my experience"
           href={`${HIRE_ME_ROUTE}#experience`}
         />
       </Box>
