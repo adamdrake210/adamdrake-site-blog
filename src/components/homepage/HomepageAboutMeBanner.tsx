@@ -1,30 +1,49 @@
 import React from 'react';
 import { Box, Flex, Text, Title } from '@mantine/core';
+import { IconFileCv, IconMapPin, IconUser } from '@tabler/icons-react';
 
-import { ABOUT_ME_SUB_TITLE } from 'constants/constants';
+import { RollingButton } from 'components/common/buttons/RollingButton';
+import {
+  CV_DOWNLOAD_URL,
+  HOMEPAGE_INTRO,
+  JOB_TITLE,
+  LOCATION,
+} from 'constants/constants';
+import { HIRE_ME_ROUTE } from 'constants/routeConstants';
 
 export const HomepageAboutMeBanner = () => {
   return (
-    <Box component="section" w="100%" p={4}>
-      <Flex
-        style={{
-          marginBottom: 8,
-          alignItems: 'center',
-          '@media (maxWidth: 600px)': {
-            flexDirection: 'column',
-            alignItems: 'flex-start',
-            marginBottom: 24,
-          },
-        }}
-      >
-        <Title order={1} mr={6} fz={{ base: 48, md: 64, lg: 96 }}>
-          Hi, I&apos;m Adam Drake
-        </Title>
-        {/* <AnimatedCircles /> */}
+    <Box component="section" w="100%" p={4} mb={24}>
+      <Title order={1} mb={8} fz={{ base: 48, md: 64, lg: 96 }}>
+        Hi, I&apos;m Adam Drake
+      </Title>
+      <Flex align="center" gap={16} wrap="wrap" mb={24}>
+        <Text fz={{ base: 22, md: 28 }} fw={500} c="myColor.8">
+          {JOB_TITLE}
+        </Text>
+        <Flex align="center" gap={6} c="dimmed">
+          <IconMapPin size={18} />
+          <Text fz={{ base: 16, md: 18 }}>{LOCATION}</Text>
+        </Flex>
       </Flex>
-      <Text mb={16} fz={{ base: 24, md: 30 }}>
-        {ABOUT_ME_SUB_TITLE}
+      <Text mb={32} fz={{ base: 20, md: 24 }} maw={820}>
+        {HOMEPAGE_INTRO}
       </Text>
+      <Flex gap={16} wrap="wrap">
+        <RollingButton
+          label="View my CV"
+          href={CV_DOWNLOAD_URL}
+          external
+          icon={<IconFileCv size={20} />}
+          size="lg"
+        />
+        <RollingButton
+          label="Work with me"
+          href={HIRE_ME_ROUTE}
+          icon={<IconUser size={20} />}
+          size="lg"
+        />
+      </Flex>
     </Box>
   );
 };

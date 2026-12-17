@@ -26,7 +26,7 @@ export const navLinks = [
   //   text: 'Books',
   {
     link: HIRE_ME_ROUTE,
-    text: 'Hire Me',
+    text: 'Work With Me',
   }, // },
   {
     link: ABOUT_ROUTE,

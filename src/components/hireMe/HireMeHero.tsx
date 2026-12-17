@@ -19,7 +19,9 @@ import {
   CONTACT_EMAIL,
   CV_DOWNLOAD_URL,
   GITHUB_URL,
+  JOB_TITLE,
   LINKEDIN_URL,
+  LOCATION,
 } from 'constants/constants';
 import { GithubLogo } from 'assets/icons/GithubLogo';
 import { LinkedInLogo } from 'assets/icons/LinkedInLogo';
@@ -45,21 +47,22 @@ export const HireMeHero: React.FC = () => {
         mb={16}
         style={{ fontFamily: theme.headings.fontFamily, letterSpacing: 0.5 }}
       >
-        Staff Frontend Engineer &middot; Full-stack, frontend-focused
+        {JOB_TITLE} &middot; Full-stack, design-minded
       </Text>
 
       <Flex align="center" gap={6} mb={24} c={theme.colors.gray[6]}>
         <IconMapPin size={18} />
-        <Text size="sm">Prague, CZ</Text>
+        <Text size="sm">{LOCATION}</Text>
       </Flex>
 
       <Text size="xl" maw={720} mb={32}>
-        Staff frontend engineer with 10+ years working with React and building
+        Product engineer with 10+ years working with React and building
         frontend architecture at scale — from eBay&apos;s static-pages
-        platform to a fast-growing drug-discovery startup. I work full-stack
-        with a frontend focus: shipping production React and TypeScript,
-        designing the APIs behind it, and owning features end to end from
-        requirements through deployment.
+        platform to a fast-growing drug-discovery startup. I design and build
+        products end to end with AI at the core of how I work: shipping
+        production React and TypeScript, building the Python APIs and
+        PostgreSQL backends behind it, and owning features from requirements
+        through deployment.
       </Text>
 
       <Flex

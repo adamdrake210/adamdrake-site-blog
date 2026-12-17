@@ -12,14 +12,15 @@ export const experienceData: Experience[] = [
     id: 'chemify',
     company: 'Chemify',
     location: 'Prague',
-    title: 'Staff Frontend Developer',
+    title: 'Staff Full-Stack Developer',
     period: 'May 2022 — Present',
     bullets: [
       'Lead frontend on flagship applications at a fast-scaling startup reinventing how chemistry approaches drug discovery; acting Product Owner for one flagship app.',
+      'Design and build APIs from scratch in Python and Pydantic.',
       "Build with React, TypeScript, Redux, React Query and Mantine to 10x chemists' efficiency; test continuously with Cypress and Vitest.",
       'Own features end to end — gathering requirements, designing mockups, iterating with users, and shipping to production.',
       'Make and justify tech-stack decisions, scope and assign work, and mentor junior engineers.',
-      'Deploy and operate across GitLab CI/CD, Terraform and AWS; contribute backend features in Python where needed.',
+      'Deploy and operate across GitLab CI/CD, Terraform and AWS.',
     ],
   },
   {

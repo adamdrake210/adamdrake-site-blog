@@ -9,7 +9,7 @@ function HireMeIndex() {
   return (
     <>
       <Head>
-        <title>{SITE_NAME} | Hire Me</title>
+        <title>{SITE_NAME} | Work With Me</title>
       </Head>
       <PageContainer maxWidth="1000px">
         <HireMe />

@@ -46,6 +46,14 @@ Always use `pnpm`
 - `pnpm run lint` — ESLint
 - `pnpm run typecheck` — `tsc --noEmit`
 
+## Git
+
+The repo is on GitHub (`adamdrake210/adamdrake-site-blog`); use `gh` for PRs,
+not `glab`. In this repo you may push feature branches without asking first,
+which overrides the global "don't push automatically" rule. Still work on a
+feature branch, never push directly to `main`, and never force-push without
+asking.
+
 ## Project structure
 
 ```
@@ -140,4 +148,8 @@ Theme is defined in `src/styles/theme.ts` (Mantine `createTheme`):
   download path are in `src/constants/constants.ts`
   (`CONTACT_EMAIL`, `CV_DOWNLOAD_URL`)
 - The CV PDF lives at `public/adam_drake_resume.pdf` and is linked directly
-  (not proxied through an API route)
+  (not proxied through an API route). It is generated: edit `cv/resume.html`,
+  then run `./cv/build.sh` (headless Chrome print-to-PDF) and commit both
+  files. Never hand-edit the PDF. Keep the CV's title, Chemify role and
+  toolkit in sync with `JOB_TITLE` in `constants.ts` and
+  `src/components/hireMe/data/` — the site and CV are compared by recruiters.

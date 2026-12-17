@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Adam Drake — CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --ink: #1b1c20;
+        --body: #2e3036;
+        --muted: #6b6e76;
+        --faint: #a3a6ad;
+        --rule: #dcdde0;
+        --mono: 'IBM Plex Mono', monospace;
+        --sans: 'IBM Plex Sans', sans-serif;
+        --display: 'Space Grotesk', sans-serif;
+      }
+
+      body {
+        font-family: var(--sans);
+        color: var(--body);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .page {
+        width: 210mm;
+        padding: 0.45in 0.6in 0.4in;
+      }
+
+      h1 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 26pt;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        line-height: 1.1;
+      }
+
+      .headline {
+        font-family: var(--mono);
+        font-size: 10pt;
+        color: #4a4d55;
+        margin-top: 5pt;
+        letter-spacing: 0.02em;
+      }
+
+      .headline .dot {
+        margin: 0 8pt;
+        color: var(--muted);
+      }
+
+      .contact {
+        border-top: 1.2pt solid var(--rule);
+        margin-top: 9pt;
+        padding-top: 7pt;
+        font-family: var(--mono);
+        font-size: 8pt;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .contact .sep {
+        color: var(--faint);
+        margin: 0 9pt;
+      }
+
+      .summary {
+        font-size: 9.6pt;
+        line-height: 1.5;
+        margin-top: 8pt;
+      }
+
+      .ai {
+        background: var(--ink);
+        color: #e6e7ea;
+        border-radius: 4pt;
+        padding: 12pt 15pt 13pt;
+        margin-top: 14pt;
+      }
+
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 10pt;
+        font-family: var(--mono);
+        font-size: 7.6pt;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+      }
+
+      .label::after {
+        content: '';
+        flex: 1;
+        height: 1pt;
+        background: currentColor;
+        opacity: 0.35;
+      }
+
+      .ai .label {
+        color: #8d9098;
+      }
+
+      .ai p {
+        font-size: 9.2pt;
+        line-height: 1.5;
+        margin-top: 7pt;
+      }
+
+      .principles {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14pt;
+        margin-top: 8pt;
+      }
+
+      .principles h3 {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 9.4pt;
+        color: #fff;
+      }
+
+      .principles p {
+        font-size: 8.2pt;
+        line-height: 1.45;
+        color: #a9acb3;
+        margin-top: 2pt;
+      }
+
+      .section-label {
+        color: var(--ink);
+        font-weight: 500;
+        letter-spacing: 0.25em;
+      }
+
+      .section-label::after {
+        background: var(--rule);
+        opacity: 1;
+      }
+
+      section {
+        margin-top: 17pt;
+      }
+
+      .job {
+        margin-top: 11pt;
+      }
+
+      .job-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      .job-head h2 {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 11pt;
+        color: var(--ink);
+      }
+
+      .job-head h2 span {
+        font-weight: 400;
+        color: var(--muted);
+      }
+
+      .job-head time {
+        font-family: var(--mono);
+        font-size: 8pt;
+        color: var(--muted);
+      }
+
+      .job ul {
+        margin-top: 3pt;
+        padding-left: 13pt;
+      }
+
+      .job li {
+        font-size: 9.2pt;
+        line-height: 1.45;
+      }
+
+      .toolkit {
+        display: grid;
+        grid-template-columns: 80pt 1fr;
+        row-gap: 4pt;
+        margin-top: 8pt;
+      }
+
+      .toolkit dt {
+        font-family: var(--mono);
+        font-size: 7.8pt;
+        letter-spacing: 0.04em;
+        color: var(--faint);
+        padding-top: 1.5pt;
+      }
+
+      .toolkit dd {
+        font-size: 9.2pt;
+        line-height: 1.45;
+      }
+
+      .languages {
+        display: flex;
+        gap: 30pt;
+        margin-top: 7pt;
+        font-size: 9.2pt;
+      }
+
+      .languages b {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .languages span {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Adam Drake</h1>
+      <p class="headline">
+        Senior AI Product Engineer<span class="dot">·</span>Full-stack,
+        design-minded
+      </p>
+
+      <p class="contact">
+        Prague, CZ<span class="sep">/</span
+        ><a href="mailto:adamgedrake@gmail.com">adamgedrake@gmail.com</a
+        ><span class="sep">/</span
+        ><a href="https://www.linkedin.com/in/adam-drake-frontend-developer/"
+          >linkedin.com/in/adam-drake-frontend-developer</a
+        ><span class="sep">/</span><br /><a
+          href="https://github.com/adamdrake210"
+          >github.com/adamdrake210</a
+        ><span class="sep">/</span
+        ><a href="https://adamdrake.dev">adamdrake.dev</a>
+      </p>
+
+      <p class="summary">
+        Product engineer with 10+ years working with React and building
+        frontend architecture at scale — from eBay's static-pages platform to a
+        fast-growing drug-discovery startup. I design and build products end to
+        end with AI at the core of how I work: shipping production React and
+        TypeScript, building the Python APIs and PostgreSQL backends behind it,
+        and owning features from requirements through deployment.
+      </p>
+
+      <div class="ai">
+        <div class="label">How I work with AI</div>
+        <p>
+          I treat AI as a collaborator, not a replacement. Day to day I drive
+          Claude Code and multi-agent workflows to move faster while keeping a
+          human firmly in the loop — reviewing, steering, and owning every
+          result.
+        </p>
+        <div class="principles">
+          <div>
+            <h3>Agentic, not automated</h3>
+            <p>
+              Multi-agent workflows with a human reviewing and steering every
+              decision.
+            </p>
+          </div>
+          <div>
+            <h3>Partner, not pilot</h3>
+            <p>
+              AI amplifies engineering judgment — it doesn't replace ownership
+              of the outcome.
+            </p>
+          </div>
+          <div>
+            <h3>Shipping quality</h3>
+            <p>
+              Raising reliability, UX, and code quality for the people who
+              actually use the software.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="label section-label">Experience</div>
+
+        <div class="job">
+          <div class="job-head">
+            <h2>Staff Full-Stack Developer <span>— Chemify, Prague</span></h2>
+            <time>May 2022 — Present</time>
+          </div>
+          <ul>
+            <li>
+              Lead frontend on flagship applications at a fast-scaling startup
+              reinventing how chemistry approaches drug discovery; acting
+              Product Owner for one flagship app.
+            </li>
+            <li>Design and build APIs from scratch in Python and Pydantic.</li>
+            <li>
+              Build with React, TypeScript, Redux, React Query and Mantine to
+              10× chemists' efficiency; test continuously with Cypress and
+              Vitest.
+            </li>
+            <li>
+              Own features end to end — gathering requirements, designing
+              mockups, iterating with users, and shipping to production.
+            </li>
+            <li>
+              Make and justify tech-stack decisions, scope and assign work, and
+              mentor junior engineers.
+            </li>
+            <li>Deploy and operate across GitLab CI/CD, Terraform and AWS.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <h2>Web Developer, Team Lead <span>— eBay, Prague</span></h2>
+            <time>Jan 2019 — May 2022</time>
+          </div>
+          <ul>
+            <li>
+              Led a team of 5 maintaining and automating eBay's static-pages
+              platform with React, TypeScript, Node.js, Jest and Sass.
+            </li>
+            <li>
+              Led and built three major React projects, including a CMS with a
+              Google Sheets backend for marketing managers, and an API-heavy QA
+              tooling app (React, React Query, Redux, TypeScript, Docker).
+            </li>
+            <li>Ran delivery with Agile — Kanban and Scrum — and JIRA.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <h2>Frontend Web Developer <span>— eBay, Prague</span></h2>
+            <time>Jul 2017 — Jan 2019</time>
+          </div>
+          <ul>
+            <li>
+              Built and maintained eBay's static HTML pages with JS, React,
+              Sass, Node.js and Gulp.
+            </li>
+            <li>
+              Streamlined the page-development pipeline and kept the stack
+              current with emerging tools and frameworks.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="label section-label">Toolkit</div>
+        <dl class="toolkit">
+          <dt>FRONTEND</dt>
+          <dd>
+            React · RxJS · React Flow · TypeScript · Redux · React Query ·
+            GraphQL · Tailwind · Mantine · Chakra · Material-UI
+          </dd>
+          <dt>BACKEND</dt>
+          <dd>
+            Node.js · Express · Python · FastAPI · Pydantic · Laravel · MongoDB
+            &amp; Mongoose · PostgreSQL
+          </dd>
+          <dt>TESTING</dt>
+          <dd>Playwright · Cypress · Vitest · Jest · React Testing Library</dd>
+          <dt>PLATFORM</dt>
+          <dd>GitLab CI/CD · Terraform · AWS · Docker</dd>
+        </dl>
+      </section>
+
+      <section>
+        <div class="label section-label">Languages</div>
+        <div class="languages">
+          <div><b>English</b> <span>— Native</span></div>
+          <div><b>Czech</b> <span>— B2</span></div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

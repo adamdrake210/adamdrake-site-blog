@@ -6,17 +6,18 @@ import { TwitterLogo } from 'assets/icons/TwitterLogo';
 import { LinkedInLogo } from 'assets/icons/LinkedInLogo';
 import { SocialIcon } from './SocialIcon';
 import { MediumLogo } from 'assets/icons/MediumLogo';
+import { GITHUB_URL, LINKEDIN_URL } from 'constants/constants';
 
 const socialIconsData = [
   {
     label: 'For recruiters...',
     icon: <LinkedInLogo />,
-    href: 'https://www.linkedin.com/in/adam-drake-ab065417/',
+    href: LINKEDIN_URL,
   },
   {
     label: 'For code enthusiasts...',
     icon: <GithubLogo />,
-    href: 'https://github.com/adamdrake210',
+    href: GITHUB_URL,
   },
   {
     label: 'For the birds...',
