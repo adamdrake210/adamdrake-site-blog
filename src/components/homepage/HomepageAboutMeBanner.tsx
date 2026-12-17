@@ -38,7 +38,7 @@ export const HomepageAboutMeBanner = () => {
           size="lg"
         />
         <RollingButton
-          label="Hire me"
+          label="Work with me"
           href={HIRE_ME_ROUTE}
           icon={<IconUser size={20} />}
           size="lg"
