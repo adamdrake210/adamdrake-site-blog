@@ -27,6 +27,7 @@ export const toolkitData: ToolkitGroup[] = [
       'Express',
       'Python',
       'FastAPI',
+      'Pydantic',
       'Laravel',
       'MongoDB & Mongoose',
       'PostgreSQL',

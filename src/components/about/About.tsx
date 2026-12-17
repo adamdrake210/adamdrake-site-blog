@@ -25,13 +25,14 @@ export const About: React.FC = () => {
           </Box>
         </Flex>
         <Text mb={16} size="xl">
-          As a <b>Staff Frontend Engineer</b> at Chemify, I am deeply passionate
-          about the quality of the web. I specialise in working with React,
-          Redux, JavaScript, TypeScript, Next.js, Node.js, Vite, AWS, Docker,
-          and Vitest on a daily basis. I thrive on building React-based
-          applications, designing robust front-end architectures, and developing
-          efficient Backend APIs. Over the years, I&apos;ve learned to love the
-          process of coding and continuously strive for excellence.
+          As a <b>Staff Full-Stack Developer</b> at Chemify, I am deeply
+          passionate about the quality of the web. I specialise in working with
+          React, Redux, JavaScript, TypeScript, Next.js, Node.js, Python, Vite,
+          AWS, Docker, and Vitest on a daily basis. I thrive on building
+          React-based applications, designing robust front-end architectures,
+          and developing efficient Backend APIs. Over the years, I&apos;ve
+          learned to love the process of coding and continuously strive for
+          excellence.
         </Text>
         <Text mb={16} size="xl">
           <b>Design</b> fascinates me, and I find immense inspiration in
