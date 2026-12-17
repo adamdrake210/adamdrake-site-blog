@@ -24,7 +24,7 @@ export default function Footer() {
         direction="column"
       >
         <Text size="sm">
-          Adam Drakes Site &#169; {new Date().getFullYear()}
+          Adam Drake &#169; {new Date().getFullYear()}
         </Text>
       </Flex>
     </Flex>
