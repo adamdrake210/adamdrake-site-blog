@@ -16,6 +16,9 @@ import {
   LOCATION,
 } from 'constants/constants';
 import { HIRE_ME_ROUTE, RECRUITERS_ROUTE } from 'constants/routeConstants';
+import { trackLinkClick } from 'utils/analytics';
+
+const RECRUITER_LINK_LABEL = 'Recruiter? Everything you need in under a minute';
 
 export const HomepageAboutMeBanner = () => {
   return (
@@ -42,24 +45,33 @@ export const HomepageAboutMeBanner = () => {
           external
           icon={<IconFileCv size={20} />}
           size="lg"
+          placement="hero"
         />
         <RollingButton
           label="Work with me"
           href={HIRE_ME_ROUTE}
           icon={<IconUser size={20} />}
           size="lg"
+          placement="hero"
         />
       </Flex>
       <Anchor
         component={NextLink}
         href={RECRUITERS_ROUTE}
+        onClick={() =>
+          trackLinkClick({
+            label: RECRUITER_LINK_LABEL,
+            href: RECRUITERS_ROUTE,
+            placement: 'hero',
+          })
+        }
         c="myColor.8"
         fz={{ base: 16, md: 18 }}
         mt={20}
         display="inline-flex"
         style={{ alignItems: 'center', gap: 6 }}
       >
-        Recruiter? Everything you need in under a minute
+        {RECRUITER_LINK_LABEL}
         <IconArrowRight size={18} />
       </Anchor>
     </Box>

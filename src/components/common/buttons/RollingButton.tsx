@@ -1,7 +1,8 @@
 import React from 'react';
 import NextLink from 'next/link';
 import { IconArrowRight } from '@tabler/icons-react';
-import posthog from 'posthog-js';
+
+import { Placement, trackLinkClick } from 'utils/analytics';
 
 type Props = {
   label: string;
@@ -10,6 +11,7 @@ type Props = {
   external?: boolean;
   icon?: React.ReactNode;
   size?: 'default' | 'lg';
+  placement?: Placement;
 };
 
 const STAGGER_MS = 30;
@@ -23,7 +25,13 @@ export const RollingButton = ({
   external,
   icon,
   size = 'default',
+  placement,
 }: Props) => {
+  const handleLinkClick = (linkHref: string) => {
+    trackLinkClick({ label, href: linkHref, placement });
+    onClick?.();
+  };
+
   const chars = label.split('');
   const cls = `rolling-btn${size === 'lg' ? ' rolling-btn--lg' : ''}`;
 
@@ -39,7 +47,9 @@ export const RollingButton = ({
               { '--char-delay': `${i * STAGGER_MS}ms` } as React.CSSProperties
             }
           >
-            <span className="rolling-btn-line">{ch === ' ' ? '\u00A0' : ch}</span>
+            <span className="rolling-btn-line">
+              {ch === ' ' ? '\u00A0' : ch}
+            </span>
             <span className="rolling-btn-line" aria-hidden="true">
               {ch === ' ' ? '\u00A0' : ch}
             </span>
@@ -60,10 +70,7 @@ export const RollingButton = ({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() => {
-          posthog.capture('outbound_link_clicked', { label, href });
-          onClick?.();
-        }}
+        onClick={() => handleLinkClick(href)}
       >
         {content}
       </a>
@@ -72,7 +79,11 @@ export const RollingButton = ({
 
   if (href) {
     return (
-      <NextLink className={cls} href={href} onClick={onClick}>
+      <NextLink
+        className={cls}
+        href={href}
+        onClick={() => handleLinkClick(href)}
+      >
         {content}
       </NextLink>
     );

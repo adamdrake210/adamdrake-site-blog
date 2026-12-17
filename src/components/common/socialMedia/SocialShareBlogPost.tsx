@@ -1,6 +1,6 @@
 import { Anchor, Flex } from '@mantine/core';
 import React from 'react';
-import posthog from 'posthog-js';
+import { track } from 'utils/analytics';
 
 type Props = {
   title: string;
@@ -17,7 +17,7 @@ export const SocialShareBlogPost = ({ title, writtenBy, url }: Props) => {
         referrerPolicy="no-referrer"
         href={`https://twitter.com/intent/tweet?url=${url}&text=I+just+read+${title}+by+${writtenBy}`}
         onClick={() =>
-          posthog.capture('blog_post_share_clicked', { action: 'tweet', url, title })
+          track('blog_post_share_clicked', { action: 'tweet', url, title })
         }
       >
         Tweet this article
@@ -28,7 +28,7 @@ export const SocialShareBlogPost = ({ title, writtenBy, url }: Props) => {
         referrerPolicy="no-referrer"
         href={`https://twitter.com/search?q=${url}`}
         onClick={() =>
-          posthog.capture('blog_post_share_clicked', {
+          track('blog_post_share_clicked', {
             action: 'discuss',
             url,
             title,

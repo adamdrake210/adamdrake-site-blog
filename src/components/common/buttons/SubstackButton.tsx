@@ -1,7 +1,7 @@
 import { Button } from '@mantine/core';
 import { IconStack2 } from '@tabler/icons-react';
-import posthog from 'posthog-js';
 import { SUBSTACK_URL } from 'constants/constants';
+import { trackLinkClick } from 'utils/analytics';
 
 export const SubstackButton = () => {
   return (
@@ -12,7 +12,7 @@ export const SubstackButton = () => {
       href={SUBSTACK_URL}
       target="_blank"
       onClick={() =>
-        posthog.capture('outbound_link_clicked', {
+        trackLinkClick({
           label: 'Substack',
           href: SUBSTACK_URL,
         })

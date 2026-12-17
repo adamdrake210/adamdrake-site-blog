@@ -1,5 +1,8 @@
+import { useEffect, useRef } from 'react';
 import { PortableText } from '@portabletext/react';
 import { Box, Center, Divider, Flex, Text, Title } from '@mantine/core';
+import { useInView } from 'framer-motion';
+import readingTime from 'reading-time';
 
 import { WrittenDate } from 'components/common/WrittenDate';
 import { AboutMe } from 'components/common/AboutMe';
@@ -15,12 +18,34 @@ import { SmoothImage } from 'components/common/images/SmoothImage';
 import AboutMeBlurb from 'components/about/AboutMeBlurb';
 import { ReadingProgress } from './ReadingProgress';
 import { BlogLikeButton } from './BlogLikeButton';
+import { track } from 'utils/analytics';
+import { generateContentText } from 'utils/generateContentText';
 
 type Props = {
   post: Post;
 };
 
 export const BlogPost = ({ post }: Props) => {
+  const articleEndRef = useRef<HTMLDivElement>(null);
+  const hasReachedArticleEnd = useInView(articleEndRef, { once: true });
+
+  useEffect(() => {
+    track('blog_post_viewed', {
+      slug: post.slug,
+      title: post.title,
+      reading_minutes: Math.ceil(
+        readingTime(generateContentText(post.content)).minutes,
+      ),
+      has_medium_version: Boolean(post.mediumurl),
+    });
+  }, [post.slug, post.title, post.content, post.mediumurl]);
+
+  useEffect(() => {
+    if (hasReachedArticleEnd) {
+      track('blog_post_read_to_end', { slug: post.slug, title: post.title });
+    }
+  }, [hasReachedArticleEnd, post.slug, post.title]);
+
   return (
     <>
       {/* Outside PageContainer so it stacks above the sticky nav */}
@@ -92,6 +117,7 @@ export const BlogPost = ({ post }: Props) => {
             <Box px={16} mb={48} className="blog-content">
               <PortableText value={post.content} components={blogComponents} />
             </Box>
+            <Box ref={articleEndRef} />
             <BlogLikeButton slug={post.slug} />
             <Divider my={16} />
             <AboutMeBlurb />

@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { navLinks } from './Navigation';
 import { SocialLinks } from 'components/common/socialMedia/SocialLinks';
 import { useNightMode } from 'context/NightModeContext';
+import { track } from 'utils/analytics';
 
 type Props = {
   open: boolean;
@@ -143,7 +144,14 @@ export function NavDrawer({ open, handleClose }: Props) {
                   >
                     <NextLink
                       href={navLink.link}
-                      onClick={handleClose}
+                      onClick={() => {
+                        track('nav_link_clicked', {
+                          label: navLink.text,
+                          href: navLink.link,
+                          placement: 'mobile_drawer',
+                        });
+                        handleClose();
+                      }}
                       style={{ textDecoration: 'none' }}
                     >
                       <Box
@@ -181,8 +189,8 @@ export function NavDrawer({ open, handleClose }: Props) {
                             color: isActive
                               ? accentColor
                               : night
-                                ? theme.colors.dark[0]
-                                : theme.colors.myColor[9],
+                              ? theme.colors.dark[0]
+                              : theme.colors.myColor[9],
                             transition: 'color 0.2s ease',
                           }}
                         >
@@ -203,9 +211,7 @@ export function NavDrawer({ open, handleClose }: Props) {
             >
               <Divider
                 my={16}
-                color={
-                  night ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
-                }
+                color={night ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}
               />
               <SocialLinks />
               <Text

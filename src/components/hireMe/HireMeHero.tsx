@@ -1,20 +1,8 @@
 import React from 'react';
 
-import {
-  Box,
-  Button,
-  Flex,
-  Text,
-  Title,
-  useMantineTheme,
-} from '@mantine/core';
+import { Box, Button, Flex, Text, Title, useMantineTheme } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
-import posthog from 'posthog-js';
-import {
-  IconDownload,
-  IconMail,
-  IconMapPin,
-} from '@tabler/icons-react';
+import { IconDownload, IconMail, IconMapPin } from '@tabler/icons-react';
 
 import {
   CONTACT_EMAIL,
@@ -24,6 +12,7 @@ import {
   LINKEDIN_URL,
   LOCATION,
 } from 'constants/constants';
+import { trackLinkClick } from 'utils/analytics';
 import { GithubLogo } from 'assets/icons/GithubLogo';
 import { LinkedInLogo } from 'assets/icons/LinkedInLogo';
 import { SocialIcon } from 'components/common/socialMedia/SocialIcon';
@@ -57,13 +46,12 @@ export const HireMeHero: React.FC = () => {
       </Flex>
 
       <Text size="xl" maw={720} mb={32}>
-        Product engineer with 10+ years working with React and building
-        frontend architecture at scale — from eBay&apos;s static-pages
-        platform to a fast-growing drug-discovery startup. I design and build
-        products end to end with AI at the core of how I work: shipping
-        production React and TypeScript, building the Python APIs and
-        PostgreSQL backends behind it, and owning features from requirements
-        through deployment.
+        Product engineer with 10+ years working with React and building frontend
+        architecture at scale — from eBay&apos;s static-pages platform to a
+        fast-growing drug-discovery startup. I design and build products end to
+        end with AI at the core of how I work: shipping production React and
+        TypeScript, building the Python APIs and PostgreSQL backends behind it,
+        and owning features from requirements through deployment.
       </Text>
 
       <Flex
@@ -77,7 +65,11 @@ export const HireMeHero: React.FC = () => {
           href={CV_DOWNLOAD_URL}
           download
           onClick={() =>
-            posthog.capture('cv_downloaded', { location: 'hire_me_hero' })
+            trackLinkClick({
+              label: 'Download CV',
+              href: CV_DOWNLOAD_URL,
+              placement: 'hero',
+            })
           }
           size="md"
           color="myColor.8"
@@ -89,7 +81,11 @@ export const HireMeHero: React.FC = () => {
           component="a"
           href={`mailto:${CONTACT_EMAIL}`}
           onClick={() =>
-            posthog.capture('contact_email_clicked', { location: 'hire_me_hero' })
+            trackLinkClick({
+              label: CONTACT_EMAIL,
+              href: `mailto:${CONTACT_EMAIL}`,
+              placement: 'hero',
+            })
           }
           size="md"
           variant="outline"

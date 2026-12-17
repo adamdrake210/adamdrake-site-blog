@@ -3,8 +3,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ActionIcon, Box, Center, Flex, Text, Title } from '@mantine/core';
 import { IconHeartFilled } from '@tabler/icons-react';
 import { AnimatePresence, motion, useAnimationControls } from 'framer-motion';
-import posthog from 'posthog-js';
 
+import { track } from 'utils/analytics';
 import { getPostDetails } from 'services/supabase/getPostDetails';
 import { updatePostDetails } from 'services/supabase/updatePostDetails';
 import { RQ_BLOG_POST } from 'constants/constants';
@@ -105,7 +105,7 @@ export const BlogLikeButton = ({ slug }: Props) => {
           console.error(err);
         },
         onSuccess: () => {
-          posthog.capture('blog_post_liked', {
+          track('blog_post_liked', {
             slug,
             likes_added: committed,
             total_likes: newTotal,

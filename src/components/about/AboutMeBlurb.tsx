@@ -26,6 +26,7 @@ import {
   MEDIUM_SUBSCRIBE_URL,
 } from 'constants/constants';
 import { MediumSubscribeButton } from 'components/common/buttons/MediumSubscribeButton';
+import { trackLinkClick } from 'utils/analytics';
 
 const AboutMeBlurb = () => {
   return (
@@ -43,6 +44,12 @@ const AboutMeBlurb = () => {
           href={MEDIUM_SUBSCRIBE_URL}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            trackLinkClick({
+              label: 'Medium subscribe',
+              href: MEDIUM_SUBSCRIBE_URL,
+            })
+          }
         >
           Subscribe to receive email notifications every time I publish.
         </Anchor>
@@ -53,6 +60,12 @@ const AboutMeBlurb = () => {
           href={BUY_ME_A_COFFEE_URL}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            trackLinkClick({
+              label: 'Buy me a coffee',
+              href: BUY_ME_A_COFFEE_URL,
+            })
+          }
         >
           buy me a coffee
         </Anchor>

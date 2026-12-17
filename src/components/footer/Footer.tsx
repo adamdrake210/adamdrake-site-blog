@@ -14,19 +14,30 @@ import { IconMapPin } from '@tabler/icons-react';
 
 import { JOB_TITLE, LOCATION, SITE_NAME } from 'constants/constants';
 import { useNightMode } from 'context/NightModeContext';
+import { trackLinkClick } from 'utils/analytics';
 import { NavBrand } from 'components/navigation/NavBrand';
 import { FooterLink, footerLinkGroups } from './data/footerData';
 
-const FooterAnchor = ({ label, href, external }: FooterLink) =>
-  external ? (
-    <Anchor href={href} target="_blank" rel="noopener noreferrer" c="inherit">
+const FooterAnchor = ({ label, href, external }: FooterLink) => {
+  const handleClick = () =>
+    trackLinkClick({ label, href, placement: 'footer' });
+
+  return external ? (
+    <Anchor
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      c="inherit"
+      onClick={handleClick}
+    >
       {label}
     </Anchor>
   ) : (
-    <Anchor component={NextLink} href={href} c="inherit">
+    <Anchor component={NextLink} href={href} c="inherit" onClick={handleClick}>
       {label}
     </Anchor>
   );
+};
 
 export default function Footer() {
   const theme = useMantineTheme();
