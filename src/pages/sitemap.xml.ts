@@ -1,58 +1,56 @@
+import { GetServerSideProps } from 'next';
+
 import { client } from 'client';
 import { SITE_DOMAIN } from 'constants/constants';
-import { GetServerSideProps } from 'next';
-import { Post } from 'types/types';
+import { PUBLIC_PAGES } from 'constants/pageMeta';
+import { PROJECTS_ROUTE } from 'constants/routeConstants';
+import { isProjectsPagePublic, sendTextResponse } from 'utils/textRoute';
 
-function generateSiteMap(posts: Post[]) {
-  return `<?xml version="1.0" encoding="UTF-8"?>
-    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-      <!--We manually set the two URLs we know already-->
-      <url>
-        <loc>${SITE_DOMAIN}</loc>
-        </url>
-        <url>
-        <loc>${SITE_DOMAIN}/about</loc>
-        </url>
-        <url>
-        <loc>${SITE_DOMAIN}/books</loc>
-        </url>
-        <url>
-        <loc>${SITE_DOMAIN}/blog</loc>
-      </url>
-      ${posts
-        .map(({ slug, _updatedAt }) => {
-          const lastUpdatedDate = new Date(_updatedAt);
-          return `
-        <url>
-            <loc>${`${SITE_DOMAIN}/blog/${slug}`}</loc>
-            <lastmod>${lastUpdatedDate.toISOString()}</lastmod>
-        </url>
-      `;
-        })
-        .join('')}
-    </urlset>
-  `;
-}
+type SitemapPost = {
+  slug: string;
+  _updatedAt: string;
+};
+
+const toUrl = (path: string) =>
+  path === '/' ? SITE_DOMAIN : `${SITE_DOMAIN}${path}`;
+
+const urlEntry = (loc: string, lastmod?: string) =>
+  `  <url>\n    <loc>${loc}</loc>${
+    lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''
+  }\n  </url>`;
+
+const generateSiteMap = (posts: SitemapPost[]) => {
+  const pagePaths = [
+    ...PUBLIC_PAGES.map(page => page.path),
+    ...(isProjectsPagePublic() ? [PROJECTS_ROUTE] : []),
+  ];
+
+  const entries = [
+    ...pagePaths.map(path => urlEntry(toUrl(path))),
+    ...posts.map(({ slug, _updatedAt }) =>
+      urlEntry(toUrl(`/blog/${slug}`), new Date(_updatedAt).toISOString()),
+    ),
+  ];
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join(
+    '\n',
+  )}\n</urlset>\n`;
+};
 
 function SiteMap() {
-  // getServerSideProps will do the heavy lifting
+  return null;
 }
 
-export const getServerSideProps: GetServerSideProps = async ({ res }) => {
-  // We make an API call to gather the URLs for our site
-  const posts = await client.fetch(`*[_type == "post"]`);
+export const getServerSideProps: GetServerSideProps = async context => {
+  const posts: SitemapPost[] = await client.fetch(
+    `*[_type == "post"] | order(_createdAt desc) { slug, _updatedAt }`,
+  );
 
-  // We generate the XML sitemap with the posts data
-  const sitemap = generateSiteMap(posts);
-
-  res.setHeader('Content-Type', 'text/xml');
-  // we send the XML to the browser
-  res.write(sitemap);
-  res.end();
-
-  return {
-    props: {},
-  };
+  return sendTextResponse(
+    context,
+    'application/xml; charset=utf-8',
+    generateSiteMap(posts),
+  );
 };
 
 export default SiteMap;
