@@ -60,8 +60,9 @@ export const HireMeHero: React.FC = () => {
         frontend architecture at scale — from eBay&apos;s static-pages
         platform to a fast-growing drug-discovery startup. I design and build
         products end to end with AI at the core of how I work: shipping
-        production React and TypeScript, designing the APIs behind it, and
-        owning features from requirements through deployment.
+        production React and TypeScript, building the Python APIs and
+        PostgreSQL backends behind it, and owning features from requirements
+        through deployment.
       </Text>
 
       <Flex
