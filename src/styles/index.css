@@ -253,3 +253,28 @@ body.night-mode .social-icon:focus-visible {
   background-color: #33506b;
   color: var(--mantine-color-gray-8);
 }
+
+.blog-tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 48em) {
+  .blog-tag-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: calc(100% + 16px);
+    padding-right: 16px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .blog-tag-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .blog-tag-filters > * {
+    flex-shrink: 0;
+  }
+}

@@ -14,3 +14,12 @@ export type Post = {
   _rev: string;
   _type: string;
 };
+
+export type BlogIndexPost = Pick<
+  Post,
+  'title' | 'slug' | 'headerimageurl' | 'intro' | '_createdAt'
+> & {
+  tags: string | null;
+  description: string | null;
+  wordCount: number;
+};
