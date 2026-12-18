@@ -180,7 +180,7 @@ export function NavDrawer({ open, handleClose }: Props) {
                           0{i + 1}
                         </Text>
                         <Text
-                          fz={40}
+                          fz={32}
                           fw={isActive ? 400 : 200}
                           style={{
                             fontFamily: "'Red Hat Display', sans-serif",

@@ -22,8 +22,8 @@ export const NavLinkButton = ({ btnText, href }: Props) => {
       }
     >
       <Text
-        fz={24}
-        px={16}
+        fz={18}
+        px={12}
         className="nav-link"
         style={{
           fontFamily: "'Red Hat Display', sans-serif",
