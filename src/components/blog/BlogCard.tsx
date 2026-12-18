@@ -6,32 +6,27 @@ import {
   Text,
   Title,
   useMantineColorScheme,
-  useMantineTheme,
 } from '@mantine/core';
 
 import { SmoothImage } from 'components/common/images/SmoothImage';
 import { motion } from 'framer-motion';
-import readingTime from 'reading-time';
 
-import { generateContentText } from 'utils/generateContentText';
 import { calculateReadingTime } from 'utils/calculateReadingTime';
 
 type Props = {
   title: string;
   createdDate: string;
-  content: any[];
+  readingMinutes: number;
   imageUrl: string;
 };
 
-export const BlogCard = ({ title, createdDate, content, imageUrl }: Props) => {
-  const theme = useMantineTheme();
+export const BlogCard = ({
+  title,
+  createdDate,
+  readingMinutes,
+  imageUrl,
+}: Props) => {
   const { colorScheme } = useMantineColorScheme();
-
-  // Reading Stats
-  const text = generateContentText(content);
-  const readingStats = readingTime(text);
-
-  // Convert the date to a readable format
   const convertedDate = new Date(createdDate);
 
   return (
@@ -81,10 +76,10 @@ export const BlogCard = ({ title, createdDate, content, imageUrl }: Props) => {
               {title}
             </Title>
             <Text fw={500} size="md" mb={0}>
-              Reading time: {calculateReadingTime(readingStats.minutes)}
+              Reading time: {calculateReadingTime(readingMinutes)}
             </Text>
             <Text size="sm">
-              Written on: {convertedDate.toISOString().substring(0, 10)},{' '}
+              Written on: {convertedDate.toISOString().substring(0, 10)}
             </Text>
           </Box>
         </Flex>

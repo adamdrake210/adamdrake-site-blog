@@ -3,6 +3,9 @@ import { useMediaQuery } from '@mantine/hooks';
 import { BlogCard } from 'components/blog/BlogCard';
 import { Post } from 'types/types';
 import NextLink from 'next/link';
+import readingTime from 'reading-time';
+
+import { generateContentText } from 'utils/generateContentText';
 
 type Props = {
   latestPosts: Post[];
@@ -32,7 +35,9 @@ export const LatestPosts = ({ latestPosts }: Props) => {
                       <BlogCard
                         title={post.title}
                         createdDate={post._createdAt}
-                        content={post.content}
+                        readingMinutes={
+                          readingTime(generateContentText(post.content)).minutes
+                        }
                         imageUrl={post.headerimageurl}
                       />
                     </NextLink>

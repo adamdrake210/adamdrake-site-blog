@@ -26,6 +26,8 @@ type AnalyticsEvents = {
     has_medium_version: boolean;
   };
   blog_post_read_to_end: { slug: string; title: string };
+  blog_searched: { query: string; results: number; tag: string | null };
+  blog_tag_filtered: { tag: string; results: number };
   blog_post_liked: { slug: string; likes_added: number; total_likes: number };
   blog_link_copied: { url: string };
   blog_post_share_clicked: {
