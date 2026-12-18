@@ -5,6 +5,7 @@ import {
   BOOKS_ROUTE,
   CONTACT_ROUTE,
   HIRE_ME_ROUTE,
+  MENTORSHIP_ROUTE,
   RECRUITERS_ROUTE,
 } from './routeConstants';
 
@@ -48,6 +49,12 @@ export const PAGE_META = {
       'About Adam Drake, a Senior AI Product Engineer based in Prague: background, experience and what he cares about building.',
     path: ABOUT_ROUTE,
     isProfilePage: true,
+  },
+  mentorship: {
+    title: 'Mentorship',
+    description:
+      'Free mentorship from Adam Drake for students, bootcamp grads, career changers and junior developers: career direction, what to focus on, landing your first role and working in the age of AI.',
+    path: MENTORSHIP_ROUTE,
   },
   blog: {
     title: 'Blog',

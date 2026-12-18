@@ -9,6 +9,7 @@ import {
   BLOG_ROUTE,
   CONTACT_ROUTE,
   HIRE_ME_ROUTE,
+  MENTORSHIP_ROUTE,
   RECRUITERS_ROUTE,
 } from 'constants/routeConstants';
 
@@ -44,6 +45,7 @@ export const footerLinkGroups: FooterLinkGroup[] = [
     title: 'Site',
     links: [
       { label: 'Blog', href: BLOG_ROUTE },
+      { label: 'Mentorship', href: MENTORSHIP_ROUTE },
       { label: 'About', href: ABOUT_ROUTE },
       { label: 'Contact', href: CONTACT_ROUTE },
     ],
