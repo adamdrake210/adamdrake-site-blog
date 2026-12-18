@@ -10,6 +10,7 @@ import {
   BOOKS_ROUTE,
   CONTACT_ROUTE,
   HIRE_ME_ROUTE,
+  MENTORSHIP_ROUTE,
 } from 'constants/routeConstants';
 import { useOpen } from 'hooks/useOpen';
 import { useNightMode } from 'context/NightModeContext';
@@ -29,6 +30,10 @@ export const navLinks = [
     link: HIRE_ME_ROUTE,
     text: 'Work With Me',
   }, // },
+  {
+    link: MENTORSHIP_ROUTE,
+    text: 'Mentorship',
+  },
   {
     link: ABOUT_ROUTE,
     text: 'About',
