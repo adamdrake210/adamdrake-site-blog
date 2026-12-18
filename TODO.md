@@ -3,18 +3,19 @@
 - Include Tags in blog index page for search
 - Search functionality on blog/site?
 
-- Skills by image section on homepage
-
-- Hits counter on blog post:
-  https://www.joshwcomeau.com/animation/css-transitions/
-
 - Bug - social icons not showing on mobile
 
 - Mentorship landing page
 
-- My AI Generated Artwork page
-- Framer motion: https://www.youtube.com/watch?v=He1_AH6kC8Y
-- Inspiration for some Juice - https://rauno.me/projects
-
 - github profile: https://github.com/dirien Wow!!
-- Animate the light/dark svg when clicked
+
+---
+
+AI Updates:
+
+- Inspiration: https://jerome.codes/
+- Add a "Skills" repo to my github. Basically take the chemify agent-utils and
+  update for personal use
+- Need to do something with evals
+- Do a blog post about my /verify skill
+- Update the AGENTS.md so aligned with claude.md
