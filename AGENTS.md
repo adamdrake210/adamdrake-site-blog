@@ -134,7 +134,8 @@ matching entry:
 - **Projects:** content lives in Sanity. `SHOW_PROJECTS_PAGE=true` publishes
   `/projects`, the project pages, the nav link and their sitemap and
   `llms.txt` entries. It is read at build time, so changing it needs a
-  redeploy. Unset, the pages 404 in production and still render in dev.
+  redeploy. Unset, the pages 404 in production and the nav link is hidden
+  there; dev always shows both.
 - **Title, roles, skills, contact links, profiles:**
   `src/constants/constants.ts`.
 - **Experience, toolkit, AI workflow, languages:**

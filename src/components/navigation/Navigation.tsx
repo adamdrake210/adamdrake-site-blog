@@ -13,7 +13,7 @@ import {
   MENTORSHIP_ROUTE,
   PROJECTS_ROUTE,
 } from 'constants/routeConstants';
-import { IS_PROJECTS_PAGE_PUBLIC } from 'constants/constants';
+import { IS_PROJECTS_PAGE_AVAILABLE } from 'constants/constants';
 import { useOpen } from 'hooks/useOpen';
 import { useNightMode } from 'context/NightModeContext';
 import { NavDrawer } from './NavDrawer';
@@ -25,7 +25,7 @@ export const navLinks = [
     link: BLOG_ROUTE,
     text: 'Blog',
   },
-  ...(IS_PROJECTS_PAGE_PUBLIC
+  ...(IS_PROJECTS_PAGE_AVAILABLE
     ? [{ link: PROJECTS_ROUTE, text: 'Projects' }]
     : []),
   // {
@@ -49,7 +49,7 @@ export const navLinks = [
   },
 ];
 
-const DRAWER_BREAKPOINT_PX = IS_PROJECTS_PAGE_PUBLIC ? 900 : 768;
+const DRAWER_BREAKPOINT_PX = IS_PROJECTS_PAGE_AVAILABLE ? 900 : 768;
 
 const Navigation: React.FC = () => {
   const { open, switchOpen, handleClose } = useOpen();
