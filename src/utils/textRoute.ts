@@ -14,6 +14,3 @@ export const sendTextResponse = (
   res.end();
   return { props: {} };
 };
-
-export const isProjectsPagePublic = () =>
-  process.env.SHOW_PROJECTS_PAGE === 'true';

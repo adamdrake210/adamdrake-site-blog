@@ -7,12 +7,17 @@ const posthogAssetHost = posthogApiHost.replace('.i.posthog.com', '-assets.i.pos
 
 const nextConfig = {
   reactStrictMode: true,
+  env: {
+    // Inlined at build time so the client-side navigation can read the flag
+    SHOW_PROJECTS_PAGE: process.env.SHOW_PROJECTS_PAGE || '',
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'res.cloudinary.com' },
       { protocol: 'https', hostname: 'covers.openlibrary.org' },
       { protocol: 'https', hostname: 'miro.medium.com' },
       { protocol: 'https', hostname: 'cdn-images-1.medium.com' },
+      { protocol: 'https', hostname: 'cdn.sanity.io' },
     ],
   },
   allowedDevOrigins: ['http://127.0.0.1:3000'],

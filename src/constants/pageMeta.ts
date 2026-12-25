@@ -1,4 +1,8 @@
-import { JOB_TITLE, SITE_DESCRIPTION } from './constants';
+import {
+  IS_PROJECTS_PAGE_PUBLIC,
+  JOB_TITLE,
+  SITE_DESCRIPTION,
+} from './constants';
 import {
   ABOUT_ROUTE,
   BLOG_ROUTE,
@@ -6,6 +10,7 @@ import {
   CONTACT_ROUTE,
   HIRE_ME_ROUTE,
   MENTORSHIP_ROUTE,
+  PROJECTS_ROUTE,
   RECRUITERS_ROUTE,
 } from './routeConstants';
 
@@ -62,6 +67,12 @@ export const PAGE_META = {
       'Articles by Adam Drake on software engineering, AI, React and TypeScript, and life as a developer.',
     path: BLOG_ROUTE,
   },
+  projects: {
+    title: 'Projects',
+    description:
+      'Products Adam Drake designs, builds and ships outside of the day job, from desktop apps to a full-stack web product.',
+    path: PROJECTS_ROUTE,
+  },
   books: {
     title: 'Books',
     description: 'The books Adam Drake is reading and has read.',
@@ -69,4 +80,6 @@ export const PAGE_META = {
   },
 } satisfies Record<string, PageMetaEntry>;
 
-export const PUBLIC_PAGES: PageMetaEntry[] = Object.values(PAGE_META);
+export const PUBLIC_PAGES: PageMetaEntry[] = Object.values(PAGE_META).filter(
+  page => page.path !== PROJECTS_ROUTE || IS_PROJECTS_PAGE_PUBLIC,
+);

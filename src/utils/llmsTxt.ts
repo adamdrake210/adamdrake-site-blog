@@ -12,6 +12,8 @@ import {
   TWITTER_URL,
 } from 'constants/constants';
 import { PAGE_META, PUBLIC_PAGES, PageMetaEntry } from 'constants/pageMeta';
+import { PROJECTS_ROUTE } from 'constants/routeConstants';
+import { Project } from 'types/types';
 import { experienceData } from 'components/hireMe/data/experienceData';
 import {
   aiWorkflowData,
@@ -43,7 +45,15 @@ const HIRING_PAGES: PageMetaEntry[] = [
 const section = (heading: string, lines: string[]) =>
   [`## ${heading}`, '', ...lines].join('\n');
 
-export const buildLlmsTxt = (posts: LlmsPost[]) => {
+const projectLink = ({ name, slug, summary, tagline }: Project) => {
+  const description = summary || tagline;
+  const link = `- [${singleLine(name)}](${absoluteUrl(
+    `${PROJECTS_ROUTE}/${slug}`,
+  )})`;
+  return description ? `${link}: ${singleLine(description)}` : link;
+};
+
+export const buildLlmsTxt = (posts: LlmsPost[], projects: Project[]) => {
   const sections = [
     `# ${SITE_NAME}`,
     `> ${SITE_DESCRIPTION}`,
@@ -67,6 +77,9 @@ export const buildLlmsTxt = (posts: LlmsPost[]) => {
         ],
       ),
     ).trimEnd(),
+    ...(projects.length
+      ? [section('Projects', projects.map(projectLink))]
+      : []),
     section(
       'Toolkit',
       toolkitData.map(

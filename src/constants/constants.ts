@@ -84,3 +84,9 @@ export const CORE_SKILLS = [
   'Terraform',
   'AWS',
 ];
+
+export const IS_PROJECTS_PAGE_PUBLIC =
+  process.env.SHOW_PROJECTS_PAGE === 'true';
+export const IS_PROJECTS_PAGE_AVAILABLE =
+  IS_PROJECTS_PAGE_PUBLIC || process.env.NODE_ENV !== 'production';
+export const PROJECTS_REVALIDATE_SECONDS = 300;

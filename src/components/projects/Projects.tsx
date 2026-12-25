@@ -3,9 +3,13 @@ import { Box, Flex, Text, Title } from '@mantine/core';
 
 import { AnimateFadeIn } from 'components/common/animations/AnimateFadeIn';
 import { ProjectCard } from './ProjectCard';
-import { projectsData } from './data/projectsData';
+import { Project } from 'types/types';
 
-export const Projects = () => {
+type Props = {
+  projects: Project[];
+};
+
+export const Projects = ({ projects }: Props) => {
   return (
     <AnimateFadeIn>
       <Box p={16} my={24}>
@@ -17,8 +21,8 @@ export const Projects = () => {
           apps to a full-stack web product.
         </Text>
         <Flex direction="column" gap={32}>
-          {projectsData.map(project => (
-            <ProjectCard key={project.id} project={project} />
+          {projects.map(project => (
+            <ProjectCard key={project._id} project={project} />
           ))}
         </Flex>
       </Box>
