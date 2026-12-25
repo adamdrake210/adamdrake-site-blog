@@ -2,9 +2,8 @@
 
 Adam Drake's personal site: a blog + portfolio/about presence built on Next.js.
 Public pages include a homepage, a blog (posts + reading list), an about page,
-books, contact, a recruiters page, and a "hire me" style CV/overview page.
-There's also a small internal `/admin` area for authoring content and a private
-`/projects` page.
+projects, books, contact, a recruiters page, and a "hire me" style CV/overview page.
+There's also a small internal `/admin` area for authoring content.
 
 ## Tech stack
 
@@ -131,7 +130,11 @@ matching entry:
   Adam.
 - **Add a page that must stay hidden:** `PRIVATE_PAGES` in
   `scripts/check-page-meta.mjs`, a `noindex` robots tag on the page, and no
-  `PAGE_META` entry (see `/projects`, gated by `SHOW_PROJECTS_PAGE`).
+  `PAGE_META` entry.
+- **Projects:** content lives in Sanity. `SHOW_PROJECTS_PAGE=true` publishes
+  `/projects`, the project pages, the nav link and their sitemap and
+  `llms.txt` entries. It is read at build time, so changing it needs a
+  redeploy. Unset, the pages 404 in production and still render in dev.
 - **Title, roles, skills, contact links, profiles:**
   `src/constants/constants.ts`.
 - **Experience, toolkit, AI workflow, languages:**
@@ -140,8 +143,8 @@ matching entry:
   `src/components/recruiters/data/recruitersData.ts`.
 - **Location, citizenship or employer:** also `personSchema` in
   `src/utils/structuredData.ts`, which states them directly.
-- **A new kind of content for agents (e.g. projects once public):** a new
-  section in `src/utils/llmsTxt.ts`.
+- **A new kind of content for agents:** a new section in
+  `src/utils/llmsTxt.ts`.
 - **Anything a recruiter compares:** also `cv/resume.html`, then
   `./cv/build.sh` (see the CV note below).
 

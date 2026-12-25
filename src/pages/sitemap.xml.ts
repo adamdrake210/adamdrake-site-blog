@@ -1,10 +1,11 @@
 import { GetServerSideProps } from 'next';
 
 import { client } from 'client';
-import { SITE_DOMAIN } from 'constants/constants';
+import { IS_PROJECTS_PAGE_PUBLIC, SITE_DOMAIN } from 'constants/constants';
 import { PUBLIC_PAGES } from 'constants/pageMeta';
 import { PROJECTS_ROUTE } from 'constants/routeConstants';
-import { isProjectsPagePublic, sendTextResponse } from 'utils/textRoute';
+import { getProjectSlugs } from 'services/sanityio/projects';
+import { sendTextResponse } from 'utils/textRoute';
 
 type SitemapPost = {
   slug: string;
@@ -19,10 +20,10 @@ const urlEntry = (loc: string, lastmod?: string) =>
     lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''
   }\n  </url>`;
 
-const generateSiteMap = (posts: SitemapPost[]) => {
+const generateSiteMap = (posts: SitemapPost[], projectSlugs: string[]) => {
   const pagePaths = [
     ...PUBLIC_PAGES.map(page => page.path),
-    ...(isProjectsPagePublic() ? [PROJECTS_ROUTE] : []),
+    ...projectSlugs.map(slug => `${PROJECTS_ROUTE}/${slug}`),
   ];
 
   const entries = [
@@ -46,10 +47,12 @@ export const getServerSideProps: GetServerSideProps = async context => {
     `*[_type == "post"] | order(_createdAt desc) { slug, _updatedAt }`,
   );
 
+  const projectSlugs = IS_PROJECTS_PAGE_PUBLIC ? await getProjectSlugs() : [];
+
   return sendTextResponse(
     context,
     'application/xml; charset=utf-8',
-    generateSiteMap(posts),
+    generateSiteMap(posts, projectSlugs),
   );
 };
 

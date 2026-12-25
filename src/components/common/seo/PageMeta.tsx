@@ -6,13 +6,14 @@ import { PageMetaEntry } from 'constants/pageMeta';
 import { profilePageSchema } from 'utils/structuredData';
 import { JsonLd } from './JsonLd';
 
-type Props = PageMetaEntry;
+type Props = PageMetaEntry & { noindex?: boolean };
 
 export const PageMeta = ({
   title,
   description,
   path,
   isProfilePage,
+  noindex,
 }: Props) => {
   const url = path === '/' ? SITE_DOMAIN : `${SITE_DOMAIN}${path}`;
   const fullTitle = `${SITE_NAME} | ${title}`;
@@ -23,6 +24,8 @@ export const PageMeta = ({
         title={fullTitle}
         description={description}
         canonical={url}
+        noindex={noindex}
+        nofollow={noindex}
         openGraph={{ url, title: fullTitle, description }}
       />
       {isProfilePage && (

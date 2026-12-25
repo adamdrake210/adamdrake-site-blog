@@ -11,7 +11,9 @@ import {
   CONTACT_ROUTE,
   HIRE_ME_ROUTE,
   MENTORSHIP_ROUTE,
+  PROJECTS_ROUTE,
 } from 'constants/routeConstants';
+import { IS_PROJECTS_PAGE_PUBLIC } from 'constants/constants';
 import { useOpen } from 'hooks/useOpen';
 import { useNightMode } from 'context/NightModeContext';
 import { NavDrawer } from './NavDrawer';
@@ -23,6 +25,9 @@ export const navLinks = [
     link: BLOG_ROUTE,
     text: 'Blog',
   },
+  ...(IS_PROJECTS_PAGE_PUBLIC
+    ? [{ link: PROJECTS_ROUTE, text: 'Projects' }]
+    : []),
   // {
   //   link: BOOKS_ROUTE,
   //   text: 'Books',
@@ -44,9 +49,11 @@ export const navLinks = [
   },
 ];
 
+const DRAWER_BREAKPOINT_PX = IS_PROJECTS_PAGE_PUBLIC ? 900 : 768;
+
 const Navigation: React.FC = () => {
   const { open, switchOpen, handleClose } = useOpen();
-  const isMdDown = useMediaQuery('(max-width: 768px)');
+  const isMdDown = useMediaQuery(`(max-width: ${DRAWER_BREAKPOINT_PX}px)`);
   const theme = useMantineTheme();
   const { night } = useNightMode();
 

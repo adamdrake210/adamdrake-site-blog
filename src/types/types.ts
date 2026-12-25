@@ -23,3 +23,30 @@ export type BlogIndexPost = Pick<
   description: string | null;
   wordCount: number;
 };
+
+export type ProjectImage = {
+  url: string | null;
+  alt: string | null;
+  width: number;
+  height: number;
+};
+
+export type ProjectLink = {
+  _key: string;
+  label: string;
+  href: string;
+};
+
+export type Project = {
+  _id: string;
+  name: string;
+  slug: string;
+  tagline: string | null;
+  summary: string | null;
+  platform: string | null;
+  status: string | null;
+  stack: string[] | null;
+  links: ProjectLink[] | null;
+  coverImage: ProjectImage | null;
+  description?: Array<any> | null;
+};
