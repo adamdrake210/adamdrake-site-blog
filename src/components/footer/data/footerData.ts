@@ -2,6 +2,7 @@ import {
   CONTACT_EMAIL,
   CV_DOWNLOAD_URL,
   GITHUB_URL,
+  IS_PROJECTS_PAGE_AVAILABLE,
   LINKEDIN_URL,
 } from 'constants/constants';
 import {
@@ -10,6 +11,7 @@ import {
   CONTACT_ROUTE,
   HIRE_ME_ROUTE,
   MENTORSHIP_ROUTE,
+  PROJECTS_ROUTE,
   RECRUITERS_ROUTE,
 } from 'constants/routeConstants';
 
@@ -45,6 +47,9 @@ export const footerLinkGroups: FooterLinkGroup[] = [
     title: 'Site',
     links: [
       { label: 'Blog', href: BLOG_ROUTE },
+      ...(IS_PROJECTS_PAGE_AVAILABLE
+        ? [{ label: 'Projects', href: PROJECTS_ROUTE }]
+        : []),
       { label: 'Mentorship', href: MENTORSHIP_ROUTE },
       { label: 'About', href: ABOUT_ROUTE },
       { label: 'Contact', href: CONTACT_ROUTE },
