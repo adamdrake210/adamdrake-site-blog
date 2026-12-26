@@ -11,10 +11,10 @@ import { HomepageProjects } from './HomepageProjects';
 import { Project } from 'types/types';
 
 type Props = {
-  projects: Project[];
+  featuredProject: Project | null;
 };
 
-export default function HomepageContainer({ projects }: Props) {
+export default function HomepageContainer({ featuredProject }: Props) {
   return (
     <Flex
       px={16}
@@ -29,9 +29,9 @@ export default function HomepageContainer({ projects }: Props) {
       <AnimateFadeIn>
         <HomepageAboutMeBanner />
         <CustomDivider />
-        {projects.length > 0 && (
+        {featuredProject && (
           <>
-            <HomepageProjects projects={projects} />
+            <HomepageProjects project={featuredProject} />
             <CustomDivider />
           </>
         )}
