@@ -53,7 +53,7 @@ export const ProjectDetails = ({ project }: Props) => {
           </Box>
         )}
         <ProjectStackBadges stack={stack} my={24} />
-        <ProjectLinks links={links} />
+        <ProjectLinks links={links} placement="inline" />
         {description && (
           <Box mt={32} className="blog-content">
             <PortableText value={description} components={projectComponents} />

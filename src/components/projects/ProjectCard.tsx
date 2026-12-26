@@ -5,6 +5,7 @@ import { Anchor, Card, Flex, Text, Title } from '@mantine/core';
 import { SmoothImage } from 'components/common/images/SmoothImage';
 import { PROJECTS_ROUTE } from 'constants/routeConstants';
 import { Project } from 'types/types';
+import { trackLinkClick } from 'utils/analytics';
 import { ProjectStackBadges, ProjectStatusBadges } from './ProjectBadges';
 import { ProjectLinks } from './ProjectLinks';
 
@@ -25,12 +26,14 @@ export const ProjectCard = ({ project }: Props) => {
     coverImage,
   } = project;
   const href = `${PROJECTS_ROUTE}/${slug}`;
+  const trackProjectOpen = () =>
+    trackLinkClick({ label: name, href, placement: 'card' });
 
   return (
     <Card shadow="sm" padding="xl" radius="md" withBorder>
       {coverImage?.url && (
         <Card.Section mb="xl">
-          <NextLink href={href} aria-label={name}>
+          <NextLink href={href} aria-label={name} onClick={trackProjectOpen}>
             <SmoothImage
               src={coverImage.url}
               alt={coverImage.alt || ''}
@@ -43,7 +46,13 @@ export const ProjectCard = ({ project }: Props) => {
       <Flex justify="space-between" align="flex-start" gap={16} wrap="wrap">
         <div>
           <Title order={2} fz={{ base: 28, md: 36 }} mb={4}>
-            <Anchor component={NextLink} href={href} inherit c="inherit">
+            <Anchor
+              component={NextLink}
+              href={href}
+              inherit
+              c="inherit"
+              onClick={trackProjectOpen}
+            >
               {name}
             </Anchor>
           </Title>
@@ -57,10 +66,17 @@ export const ProjectCard = ({ project }: Props) => {
         {summary}
       </Text>
       <ProjectStackBadges stack={stack} mb={24} />
-      <Anchor component={NextLink} href={href} c="myColor.9" fw={600} mb={24}>
+      <Anchor
+        component={NextLink}
+        href={href}
+        c="myColor.9"
+        fw={600}
+        mb={24}
+        onClick={trackProjectOpen}
+      >
         Read more about {name}
       </Anchor>
-      <ProjectLinks links={links} />
+      <ProjectLinks links={links} placement="card" />
     </Card>
   );
 };
