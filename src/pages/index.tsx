@@ -10,19 +10,17 @@ import { PAGE_META } from 'constants/pageMeta';
 import { getAllProjects } from 'services/sanityio/projects';
 import { Project } from 'types/types';
 
-const HOMEPAGE_PROJECT_COUNT = 3;
-
 type Props = {
-  projects: Project[];
+  featuredProject: Project | null;
 };
 
-export default function PageIndex({ projects }: Props) {
+export default function PageIndex({ featuredProject }: Props) {
   return (
     <>
       <PageMeta {...PAGE_META.home} />
 
       <PageContainer maxWidth="1000px">
-        <HomepageContainer projects={projects} />
+        <HomepageContainer featuredProject={featuredProject} />
       </PageContainer>
     </>
   );
@@ -32,12 +30,14 @@ export async function getStaticProps() {
   const posts = await client.fetch(
     `*[_type == "post"] | order(_createdAt desc) [0..8]`,
   );
-  const projects = IS_PROJECTS_PAGE_AVAILABLE ? await getAllProjects() : [];
+  const [featuredProject = null] = IS_PROJECTS_PAGE_AVAILABLE
+    ? await getAllProjects()
+    : [];
 
   return {
     props: {
       latestPosts: posts,
-      projects: projects.slice(0, HOMEPAGE_PROJECT_COUNT),
+      featuredProject,
     },
     revalidate: PROJECTS_REVALIDATE_SECONDS,
   };
