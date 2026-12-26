@@ -7,8 +7,14 @@ import { CustomDivider } from 'components/common/CustomDivider';
 import { AnimateFadeIn } from 'components/common/animations/AnimateFadeIn';
 import { SkillsBannerContainer } from 'components/skillsBanner/SkillsBannerContainer';
 import HomepageFeaturedMediumPosts from './HomepageFeaturedMediumPosts';
+import { HomepageProjects } from './HomepageProjects';
+import { Project } from 'types/types';
 
-export default function HomepageContainer() {
+type Props = {
+  projects: Project[];
+};
+
+export default function HomepageContainer({ projects }: Props) {
   return (
     <Flex
       px={16}
@@ -23,6 +29,12 @@ export default function HomepageContainer() {
       <AnimateFadeIn>
         <HomepageAboutMeBanner />
         <CustomDivider />
+        {projects.length > 0 && (
+          <>
+            <HomepageProjects projects={projects} />
+            <CustomDivider />
+          </>
+        )}
         <HomepageFeaturedMediumPosts />
         <CustomDivider />
       </AnimateFadeIn>

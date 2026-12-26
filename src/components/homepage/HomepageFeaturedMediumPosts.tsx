@@ -2,6 +2,7 @@ import React from 'react';
 import { Card, Box, Flex, Text, Title, Grid, Image } from '@mantine/core';
 import { RollingButton } from 'components/common/buttons/RollingButton';
 import { BlogButtons } from './BlogButtons';
+import { SectionTitle } from 'components/common/SectionTitle';
 
 const featuredPosts = [
   {
@@ -42,9 +43,7 @@ type Props = {};
 const HomepageFeaturedMediumPosts = ({}: Props) => {
   return (
     <Box w="100%" mt={24} mb={24}>
-      <Title order={2} fz={{ base: 32, md: 48 }} mb={24} ta="center">
-        Featured Articles on Medium
-      </Title>
+      <SectionTitle>Featured Articles on Medium</SectionTitle>
       <Grid gutter={24}>
         {featuredPosts.map(post => (
           <Grid.Col key={post.slug} span={{ base: 12, sm: 12, md: 4 }}>
