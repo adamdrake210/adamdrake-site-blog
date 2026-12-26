@@ -27,13 +27,13 @@ const featuredPosts = [
       'https://medium.com/gitconnected/claude-code-just-released-a-feature-that-genuinely-scares-me-and-i-use-ai-every-day-4f23cd3051c0',
   },
   {
-    slug: 'its-the-perfect-time-to-be-a-senior-developer',
-    title: 'It’s the Perfect Time to be a Senior Developer',
+    slug: 'stop-being-your-agents-qa-engineer-make-it-drive-the-real-app-instead',
+    title:
+      'Stop Being Your Agent’s QA Engineer: Make It Drive the Real App Instead',
     image:
-      'https://miro.medium.com/v2/resize:fit:1400/format:webp/1*XOs-7X6kZn410jZRebxnvg.png',
+      'https://res.cloudinary.com/dmiizmobu/image/upload/v1798178611/adamdrake-blog/iwmgnbwcahukvuoycxkw.jpg',
     summary:
-      'Why senior/experienced devs are perfectly poised to leverage AI—and how your high-level perspective offers a big career advantage in the new era.',
-    mediumUrl: 'https://medium.com/p/9bfb53fca535',
+      'Passing tests only proves the code looks right. A verify skill lets agents click through your app, show proof, and catch bugs your tests never imagined.',
   },
 ];
 
